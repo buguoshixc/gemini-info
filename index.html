@@ -33,7 +33,7 @@
             <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
           </svg>
           <span id="ui-compare-btn-text">Compare Models</span>
-          <span id="compare-count-badge" class="compare-badge">2</span>
+          <span id="compare-count-badge" class="compare-badge">3</span>
         </button>
 
         <!-- Language Switcher EN / 中文 -->
@@ -49,7 +49,7 @@
     <!-- Hero Intro & Mythbuster Banner -->
     <section class="hero-section">
       <p class="hero-desc" id="ui-hero-desc">
-        Google names the Gemini 4 lineup after chemical elements instead of sequential version numbers. Explore the full periodic table below — glowing elements represent active Gemini models. Click any active element to inspect its tier, thinking budgets, and ideal workloads.
+        Google names the Gemini 4 lineup after chemical elements instead of sequential version numbers. Explore the full periodic table below — glowing elements represent active Gemini models, while dimmed dashed elements represent retired models. Click any highlighted or retired element to inspect its tier, thinking budgets, and ideal workloads.
       </p>
 
       <div class="mythbuster-banner">
@@ -57,7 +57,7 @@
         <div class="myth-content">
           <strong id="ui-myth-title">Mythbuster: Atomic Number ≠ Model Size</strong>
           <span id="ui-myth-text">
-            Unlike traditional v1 → v2 numbering, a higher atomic number doesn't mean a larger model. Carbon (#6) is the heaviest frontier model, while Argon (#18) and Neon (#10) optimize for reasoning and production efficiency.
+            Unlike traditional v1 → v2 numbering, a higher atomic number doesn't mean a larger model. Carbon (#6) is the heaviest frontier model, while Neon (#10) — and the now-retired Argon (#18) — optimize for production and reasoning efficiency.
           </span>
         </div>
       </div>
@@ -74,27 +74,27 @@
 
       <div class="active-filter-banner" id="active-filter-banner">
         <span class="pulse-dot"></span>
-        <span id="active-filter-desc">Showing all 4 active Gemini 4 element models lit up across the periodic table.</span>
+        <span id="active-filter-desc">Showing 3 active Gemini 4 element models lit up across the periodic table (Argon #18 is retired and dimmed).</span>
       </div>
 
       <div class="legend-bar">
         <span class="control-label" id="ui-legend-title">Tier Legend:</span>
-        <div class="legend-items">
+        <div class="legend-items" id="legend-items">
           <button type="button" class="legend-chip chip-gold" data-atomic="6">
             <span class="chip-dot"></span>
             <span><strong>#6 C</strong> Carbon · #1 Frontier</span>
           </button>
-          <button type="button" class="legend-chip chip-violet" data-atomic="18">
-            <span class="chip-dot"></span>
-            <span><strong>#18 Ar</strong> Argon · #2 Efficient Reasoning</span>
-          </button>
           <button type="button" class="legend-chip chip-emerald" data-atomic="10">
             <span class="chip-dot"></span>
-            <span><strong>#10 Ne</strong> Neon · #3 Pareto Production</span>
+            <span><strong>#10 Ne</strong> Neon · #2 Pareto Production</span>
           </button>
           <button type="button" class="legend-chip chip-cyan" data-atomic="1">
             <span class="chip-dot"></span>
-            <span><strong>#1 H</strong> Hydrogen · #4 Fast Executor</span>
+            <span><strong>#1 H</strong> Hydrogen · #3 Fast Executor</span>
+          </button>
+          <button type="button" class="legend-chip chip-violet chip-retired" data-atomic="18">
+            <span class="chip-dot"></span>
+            <span><strong>#18 Ar</strong> Argon · <span class="status-pill-inline retired">Retired</span></span>
           </button>
           <span class="legend-chip chip-dimmed">
             <span class="chip-dot"></span>
@@ -113,17 +113,17 @@
       </div>
     </section>
 
-    <!-- True Capability & Tier Hierarchy Strip (Ordered C #6 > Ar #18 > Ne #10 > H #1) -->
+    <!-- True Capability & Tier Hierarchy Strip (Ordered C #6 > Ne #10 > H #1, plus retired Ar #18) -->
     <section class="hierarchy-section" aria-label="True Capability Hierarchy">
       <div class="section-header">
         <div>
           <h2 id="ui-hierarchy-title">True Capability &amp; Tier Hierarchy (Ordered by Raw Reasoning Weight)</h2>
-          <p id="ui-hierarchy-subtitle">How the 4 active Gemini elements rank from heaviest frontier planner to fastest agentic executor</p>
+          <p id="ui-hierarchy-subtitle">How the 3 active Gemini elements rank from heaviest frontier planner to fastest agentic executor (plus retired Argon #18 for reference)</p>
         </div>
       </div>
 
       <div id="hierarchy-cards-grid" class="hierarchy-grid">
-        <!-- Rendered by app.js in capability rank order: Carbon (#6) -> Argon (#18) -> Neon (#10) -> Hydrogen (#1) -->
+        <!-- Rendered by app.js in capability rank order: Carbon (#6) -> Neon (#10) -> Hydrogen (#1) -> Argon (#18, Retired) -->
       </div>
     </section>
   </main>
@@ -144,6 +144,12 @@
     </div>
 
     <div class="drawer-body">
+      <!-- Retired / Delisted Notice Banner (shown only for retired models) -->
+      <div id="drawer-retired-banner" class="retired-notice-banner hidden" role="status">
+        <strong id="drawer-retired-title"></strong>
+        <p id="drawer-retired-text"></p>
+      </div>
+
       <p id="drawer-tagline" class="drawer-tagline"></p>
 
       <!-- Action bar inside drawer -->
@@ -214,7 +220,7 @@
       <div class="modal-header">
         <div>
           <h2 id="ui-compare-modal-title">Reaction Chamber: Side-by-Side Model Comparison</h2>
-          <p id="ui-compare-modal-subtitle">Select up to 4 Gemini element models to compare their tiers, thinking budgets, and tradeoff curves.</p>
+          <p id="ui-compare-modal-subtitle">Select active Gemini element models (or include retired Argon for reference) to compare tiers, thinking budgets, and tradeoff curves.</p>
         </div>
         <button id="btn-close-compare" class="icon-close-btn" type="button" aria-label="Close comparison modal">✕</button>
       </div>

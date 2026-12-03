@@ -5,7 +5,7 @@
     lang: "en",
     activeFilter: "all",
     selectedAtomicNumber: null, // Currently inspected model in drawer
-    compareSet: [6, 18, 10, 1], // Default compared models in Reaction Chamber
+    compareSet: [6, 10, 1], // Default compared active models in Reaction Chamber
     tooltipTimer: null
   };
 
@@ -24,6 +24,7 @@
   const periodicGridEl = document.getElementById("periodic-grid");
   const filterPillsContainer = document.getElementById("filter-pills-container");
   const activeFilterDescEl = document.getElementById("active-filter-desc");
+  const legendItemsEl = document.getElementById("legend-items");
   const hierarchyGridEl = document.getElementById("hierarchy-cards-grid");
 
   // Drawer DOM
@@ -58,7 +59,8 @@
     document.getElementById("ui-myth-text").textContent = copy.mythText;
     document.getElementById("ui-filter-label").textContent = copy.filterLabel;
     document.getElementById("ui-legend-title").textContent = copy.legendTitle;
-    document.getElementById("ui-legend-dimmed").textContent = copy.legendDimmed;
+    const legendDimmedEl = document.getElementById("ui-legend-dimmed");
+    if (legendDimmedEl) legendDimmedEl.textContent = copy.legendDimmed;
     document.getElementById("ui-compare-btn-text").textContent = copy.compareBtn;
     document.getElementById("ui-hierarchy-title").textContent = copy.hierarchyTitle;
     document.getElementById("ui-hierarchy-subtitle").textContent = copy.hierarchySubtitle;
@@ -91,7 +93,8 @@
     filterKeys.forEach((key) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `filter-pill ${state.activeFilter === key ? "active" : ""}`;
+      const retiredFilterClass = key === "architecture" ? "retired-filter" : "";
+      btn.className = `filter-pill ${retiredFilterClass} ${state.activeFilter === key ? "active" : ""}`.trim();
       btn.textContent = copy.filters[key];
       btn.addEventListener("click", () => {
         state.activeFilter = key;
@@ -102,6 +105,44 @@
     });
 
     activeFilterDescEl.textContent = copy.filterDescriptions[state.activeFilter];
+  }
+
+  // Render Tier Legend chips dynamically for current language & retired status
+  function renderLegend() {
+    if (!legendItemsEl) return;
+    const copy = t();
+    legendItemsEl.innerHTML = "";
+
+    window.CAPABILITY_ORDER.forEach((atomicNum) => {
+      const model = window.GEMINI_MODELS[atomicNum];
+      const localized = model[state.lang];
+      const isRetired = Boolean(model.retired);
+
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = `legend-chip chip-${model.colorTheme} ${isRetired ? "chip-retired" : ""}`.trim();
+      chip.dataset.atomic = String(atomicNum);
+
+      const statusText = isRetired
+        ? `<span class="status-pill-inline retired">${copy.retiredBadge}</span>`
+        : (state.lang === "zh" ? model.rankBadgeZh : model.rankBadge);
+
+      chip.innerHTML = `
+        <span class="chip-dot"></span>
+        <span><strong>#${model.atomicNumber} ${model.symbol}</strong> ${localized.elementName} · ${statusText}</span>
+      `;
+
+      chip.addEventListener("click", () => openModelDrawer(atomicNum));
+      legendItemsEl.appendChild(chip);
+    });
+
+    const unclaimedChip = document.createElement("span");
+    unclaimedChip.className = "legend-chip chip-dimmed";
+    unclaimedChip.innerHTML = `
+      <span class="chip-dot"></span>
+      <span id="ui-legend-dimmed">${copy.legendDimmed}</span>
+    `;
+    legendItemsEl.appendChild(unclaimedChip);
   }
 
   // Determine if an active model matches the current spotlight filter
@@ -200,20 +241,28 @@
     const displayName = state.lang === "zh" ? elData.zhName : elData.enName;
 
     if (geminiModel) {
+      const isRetired = Boolean(geminiModel.retired);
+      const copy = t();
       const spotlightClass = isModelSpotlighted(geminiModel) ? "spotlighted" : "";
       const mutedClass = isModelMuted(geminiModel) ? "muted-by-filter" : "";
-      tile.className = `element-tile active-model theme-${geminiModel.colorTheme} ${spotlightClass} ${mutedClass}`;
+      const retiredClass = isRetired ? "retired-model" : "";
+      tile.className = `element-tile active-model theme-${geminiModel.colorTheme} ${retiredClass} ${spotlightClass} ${mutedClass}`.trim();
       tile.setAttribute("role", "button");
       tile.setAttribute("tabindex", "0");
+      const ariaStatus = isRetired ? ` - ${copy.retiredBadge}` : "";
       tile.setAttribute(
         "aria-label",
-        `${geminiModel[state.lang].modelName} (${elData.symbol}, #${elData.atomicNumber})`
+        `${geminiModel[state.lang].modelName} (${elData.symbol}, #${elData.atomicNumber}${ariaStatus})`
       );
+
+      const topTagHtml = isRetired
+        ? `<span class="tile-rank-tag retired-tag">${copy.retiredTileTag}</span>`
+        : `<span class="tile-rank-tag">#${geminiModel.capabilityRank}</span>`;
 
       tile.innerHTML = `
         <div class="tile-top">
           <span class="tile-atomic">${elData.atomicNumber}</span>
-          <span class="tile-rank-tag">#${geminiModel.capabilityRank}</span>
+          ${topTagHtml}
         </div>
         <div class="tile-symbol">${elData.symbol}</div>
         <div class="tile-name">${displayName}</div>
@@ -283,7 +332,7 @@
     }, 3600);
   }
 
-  // Render the 4 True Capability Hierarchy Cards below the Periodic Table (Ordered: Carbon #6 -> Argon #18 -> Neon #10 -> Hydrogen #1)
+  // Render the True Capability Hierarchy Cards below the Periodic Table (Active: Carbon #6 -> Neon #10 -> Hydrogen #1, plus retired Argon #18)
   function renderHierarchyCards() {
     hierarchyGridEl.innerHTML = "";
     const copy = t();
@@ -291,10 +340,13 @@
     window.CAPABILITY_ORDER.forEach((atomicNum) => {
       const model = window.GEMINI_MODELS[atomicNum];
       const localized = model[state.lang];
+      const isRetired = Boolean(model.retired);
       const rankBadge = state.lang === "zh" ? model.rankBadgeZh : model.rankBadge;
+      const barColor = isRetired ? "#64748b" : model.accentHex;
+      const inspectLabel = isRetired ? copy.clickToInspectRetired : copy.clickToInspect;
 
       const card = document.createElement("article");
-      card.className = `hierarchy-card card-${model.colorTheme}`;
+      card.className = `hierarchy-card card-${model.colorTheme} ${isRetired ? "retired-card" : ""}`.trim();
       card.setAttribute("role", "button");
       card.setAttribute("tabindex", "0");
 
@@ -305,7 +357,7 @@
       card.innerHTML = `
         <div>
           <div class="hcard-top">
-            <span class="hcard-rank">${rankBadge}</span>
+            <span class="hcard-rank ${isRetired ? "retired-rank" : ""}">${rankBadge}</span>
             <span class="hcard-atomic-pill">${copy.atomicNumberLabel} #${model.atomicNumber}</span>
           </div>
           <div class="hcard-title-row">
@@ -323,26 +375,26 @@
           <div class="mini-bar-row">
             <span>${copy.metricLabels.reasoning}</span>
             <div class="mini-bar-track">
-              <div class="mini-bar-fill" style="width:${model.metrics.reasoning}%; background:${model.accentHex}"></div>
+              <div class="mini-bar-fill" style="width:${model.metrics.reasoning}%; background:${barColor}"></div>
             </div>
           </div>
           <div class="mini-bar-row">
             <span>${copy.metricLabels.speed}</span>
             <div class="mini-bar-track">
-              <div class="mini-bar-fill" style="width:${model.metrics.speed}%; background:${model.accentHex}"></div>
+              <div class="mini-bar-fill" style="width:${model.metrics.speed}%; background:${barColor}"></div>
             </div>
           </div>
           <div class="mini-bar-row">
             <span>${copy.metricLabels.efficiency}</span>
             <div class="mini-bar-track">
-              <div class="mini-bar-fill" style="width:${model.metrics.efficiency}%; background:${model.accentHex}"></div>
+              <div class="mini-bar-fill" style="width:${model.metrics.efficiency}%; background:${barColor}"></div>
             </div>
           </div>
         </div>
 
         <div class="hcard-footer">
           <div class="hcard-thinking-list">${thinkingChipsHtml}</div>
-          <span class="inspect-link">${copy.clickToInspect}</span>
+          <span class="inspect-link">${inspectLabel}</span>
         </div>
       `;
 
@@ -366,10 +418,11 @@
 
     const copy = t();
     const localized = model[state.lang];
+    const isRetired = Boolean(model.retired);
 
     // Header badge
     const badgeEl = document.getElementById("drawer-element-badge");
-    badgeEl.className = `drawer-element-tile element-tile active-model theme-${model.colorTheme}`;
+    badgeEl.className = `drawer-element-tile element-tile active-model theme-${model.colorTheme} ${isRetired ? "retired-model" : ""}`.trim();
     badgeEl.innerHTML = `
       <span class="d-num">#${model.atomicNumber}</span>
       <span class="d-sym">${model.symbol}</span>
@@ -377,7 +430,16 @@
 
     const rankPillEl = document.getElementById("drawer-rank-pill");
     rankPillEl.textContent = state.lang === "zh" ? model.rankBadgeZh : model.rankBadge;
-    rankPillEl.style.color = model.accentHex;
+    rankPillEl.classList.toggle("retired-rank", isRetired);
+    rankPillEl.style.color = isRetired ? "" : model.accentHex;
+
+    // Retired / delisted banner
+    const retiredBannerEl = document.getElementById("drawer-retired-banner");
+    retiredBannerEl.classList.toggle("hidden", !isRetired);
+    if (isRetired) {
+      document.getElementById("drawer-retired-title").textContent = copy.retiredNoticeTitle;
+      document.getElementById("drawer-retired-text").textContent = localized.retiredNotice;
+    }
 
     document.getElementById("drawer-model-name").textContent = localized.modelName;
     document.getElementById("drawer-tier-name").textContent = localized.tierName;
@@ -404,6 +466,7 @@
     // 5-Axis Metrics Bars
     const metricsListEl = document.getElementById("drawer-metrics-list");
     const metricKeys = ["reasoning", "coding", "speed", "efficiency", "steerability"];
+    const barColor = isRetired ? "#64748b" : model.accentHex;
     metricsListEl.innerHTML = metricKeys
       .map((k) => {
         const val = model.metrics[k];
@@ -414,7 +477,7 @@
               <span class="metric-score">${val}/100</span>
             </div>
             <div class="metric-bar-bg">
-              <div class="metric-bar-fill" style="width:${val}%; background:${model.accentHex}"></div>
+              <div class="metric-bar-fill" style="width:${val}%; background:${barColor}"></div>
             </div>
           </div>
         `;
@@ -467,21 +530,27 @@
     const copy = t();
     compareModelToggles.innerHTML = "";
 
-    // Render toggle buttons for all 4 active models in capability rank order
+    // Render toggle buttons for all models in capability rank order
     window.CAPABILITY_ORDER.forEach((atomicNum) => {
       const model = window.GEMINI_MODELS[atomicNum];
       const localized = model[state.lang];
+      const isRetired = Boolean(model.retired);
       const isSelected = state.compareSet.includes(atomicNum);
+      const dotColor = isRetired ? "#64748b" : model.accentHex;
 
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `compare-toggle-btn ${isSelected ? "selected" : ""}`;
+      btn.className = `compare-toggle-btn ${isRetired ? "retired-toggle" : ""} ${isSelected ? "selected" : ""}`.trim();
       if (isSelected) {
-        btn.style.borderColor = model.accentHex;
+        btn.style.borderColor = isRetired ? "#64748b" : model.accentHex;
       }
+      const retiredPill = isRetired
+        ? `<span class="status-pill-inline retired">${copy.retiredBadge}</span>`
+        : "";
       btn.innerHTML = `
-        <span class="chip-dot" style="background:${model.accentHex}"></span>
+        <span class="chip-dot" style="background:${dotColor}"></span>
         <span>#${model.atomicNumber} ${localized.modelName}</span>
+        ${retiredPill}
       `;
 
       btn.addEventListener("click", () => {
@@ -510,11 +579,15 @@
     state.compareSet.forEach((atomicNum) => {
       const model = window.GEMINI_MODELS[atomicNum];
       const localized = model[state.lang];
+      const isRetired = Boolean(model.retired);
       const rankBadge = state.lang === "zh" ? model.rankBadgeZh : model.rankBadge;
+      const accentColor = isRetired ? "#64748b" : model.accentHex;
 
       const col = document.createElement("div");
-      col.className = "compare-col-card";
-      col.style.borderTop = `3px solid ${model.accentHex}`;
+      col.className = `compare-col-card ${isRetired ? "retired-col" : ""}`.trim();
+      col.style.borderTop = isRetired
+        ? "3px dashed rgba(168, 85, 247, 0.45)"
+        : `3px solid ${model.accentHex}`;
 
       const thinkingHtml = model.thinkingLevels
         .map((lvl) => `<span class="thinking-chip ${lvl === "xhigh" ? "xhigh" : ""}">${lvl}</span>`)
@@ -527,7 +600,7 @@
           <div class="mini-bar-row">
             <span>${copy.metricLabels[k]}</span>
             <div class="mini-bar-track">
-              <div class="mini-bar-fill" style="width:${model.metrics[k]}%; background:${model.accentHex}"></div>
+              <div class="mini-bar-fill" style="width:${model.metrics[k]}%; background:${accentColor}"></div>
             </div>
           </div>
         `
@@ -536,11 +609,11 @@
 
       col.innerHTML = `
         <div class="compare-col-header">
-          <div class="hcard-symbol-box" style="border:1px solid ${model.accentHex}; color:${model.accentHex}; background:rgba(255,255,255,0.04)">
+          <div class="hcard-symbol-box" style="border:1px solid ${accentColor}; color:${accentColor}; background:rgba(255,255,255,0.04)">
             ${model.symbol}
           </div>
           <div>
-            <span class="hcard-rank" style="color:${model.accentHex}">${rankBadge}</span>
+            <span class="hcard-rank ${isRetired ? "retired-rank" : ""}" style="${isRetired ? "" : `color:${model.accentHex}`}">${rankBadge}</span>
             <h3 class="hcard-model-name" style="margin-top:4px">${localized.modelName}</h3>
             <span class="hcard-atomic-pill">${copy.atomicNumberLabel} #${model.atomicNumber}</span>
           </div>
@@ -633,14 +706,6 @@
       if (e.target === compareModalBackdrop) closeCompareModal();
     });
 
-    // Legend chips click to open respective model drawer
-    document.querySelectorAll(".legend-chip[data-atomic]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const atomicNum = Number(chip.dataset.atomic);
-        if (atomicNum) openModelDrawer(atomicNum);
-      });
-    });
-
     // Language Switcher EN / 中文
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -677,6 +742,7 @@
   function renderAll() {
     renderStaticTexts();
     renderFilterPills();
+    renderLegend();
     renderPeriodicTable();
     renderHierarchyCards();
   }

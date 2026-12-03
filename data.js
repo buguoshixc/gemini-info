@@ -5,37 +5,40 @@ window.UI_TEXT = {
     brandSubtitle: "GEMINI 4 ELEMENT CATALOG",
     heroTitle: "The Periodic Table of Gemini",
     heroDesc:
-      "Google names the Gemini 4 lineup after chemical elements instead of sequential version numbers. Explore the full periodic table below — glowing elements represent active Gemini models. Click any active element to inspect its tier, thinking budgets, and ideal workloads.",
+      "Google names the Gemini 4 lineup after chemical elements instead of sequential version numbers. Explore the full periodic table below — glowing elements represent active Gemini models, while dimmed dashed elements represent retired models. Click any highlighted or retired element to inspect its tier, thinking budgets, and ideal workloads.",
     mythTitle: "Mythbuster: Atomic Number ≠ Model Size",
     mythText:
-      "Unlike traditional v1 → v2 numbering, a higher atomic number doesn't mean a larger model. Carbon (#6) is the heaviest frontier model, while Argon (#18) and Neon (#10) optimize for reasoning and production efficiency.",
+      "Unlike traditional v1 → v2 numbering, a higher atomic number doesn't mean a larger model. Carbon (#6) is the heaviest frontier model, while Neon (#10) — and the now-retired Argon (#18) — optimize for production and reasoning efficiency.",
     filterLabel: "Spotlight by Workload:",
     filters: {
-      all: "All Active Models (4)",
+      all: "All Active Models (3)",
       frontier: "Deep Planning & Swarm (#6 C)",
-      architecture: "Architecture & Analysis (#18 Ar)",
+      architecture: "Architecture & Analysis (#18 Ar · Retired)",
       production: "Production Engineering (#10 Ne)",
       fast: "Fast Agentic Loops (#1 H)",
       pair: "Planner + Executor Duo (C + H)"
     },
     filterDescriptions: {
-      all: "Showing all 4 active Gemini 4 element models lit up across the periodic table.",
+      all: "Showing 3 active Gemini 4 element models lit up across the periodic table (Argon #18 is retired and dimmed).",
       frontier: "Carbon (#6) handles the hardest long-horizon reasoning, multi-agent /swarm coordination, and scientific discovery.",
-      architecture: "Argon (#18) delivers frontier-level architectural analysis and low-hallucination knowledge work with higher token efficiency.",
+      architecture: "Gemini 4 Argon (#18) has been retired. For daily architectural analysis and deep coding, use Carbon (#6) for maximum reasoning depth or Neon (#10) for high-efficiency production work.",
       production: "Neon (#10) sits at the Pareto frontier for production software engineering, analytical reasoning, and steerable workflows.",
       fast: "Hydrogen (#1) is the ultra-fast, flat-rate agentic executor built for rapid tool-calling loops and everyday coding.",
       pair: "Recommended Multi-Agent Pattern: Pair Carbon (#6) as the strategic Planner/Orchestrator with Hydrogen (#1) as the high-speed Executor."
     },
     legendTitle: "Tier Legend:",
     legendDimmed: "Unclaimed Element (114)",
+    retiredBadge: "Retired",
+    retiredTileTag: "Retired",
+    retiredNoticeTitle: "Model Retired / Delisted",
     compareBtn: "Compare Models",
     compareCountSuffix: "selected",
     hierarchyTitle: "True Capability & Tier Hierarchy (Ordered by Raw Reasoning Weight)",
-    hierarchySubtitle: "How the 4 active Gemini elements rank from heaviest frontier planner to fastest agentic executor",
+    hierarchySubtitle: "How the 3 active Gemini elements rank from heaviest frontier planner to fastest agentic executor (plus retired Argon #18 for reference)",
     lanthanidesLabel: "57–71 Lanthanides",
     actinidesLabel: "89–103 Actinides",
     unclaimedBadge: "Unclaimed by Gemini",
-    unclaimedDesc: "This chemical element has not yet been used as an official Gemini model name. Click any glowing tile (H, C, Ne, Ar) to inspect an active Gemini 4 model.",
+    unclaimedDesc: "This chemical element has not yet been used as an official Gemini model name. Click any glowing tile (H, C, Ne) to inspect an active Gemini 4 model, or dimmed Ar for retired model archives.",
     atomicNumberLabel: "Atomic Number",
     tierRankLabel: "Capability Rank",
     legacyEqLabel: "Classic Tier Equivalent",
@@ -52,7 +55,7 @@ window.UI_TEXT = {
     openCompareModal: "Compare Side-by-Side",
     closeLabel: "Close",
     compareModalTitle: "Reaction Chamber: Side-by-Side Model Comparison",
-    compareModalSubtitle: "Select up to 4 Gemini element models to compare their tiers, thinking budgets, and tradeoff curves.",
+    compareModalSubtitle: "Select active Gemini element models (or include retired Argon for reference) to compare tiers, thinking budgets, and tradeoff curves.",
     selectModelsPrompt: "Toggle models below to compare:",
     metricLabels: {
       reasoning: "Deep Reasoning & Planning",
@@ -71,43 +74,47 @@ window.UI_TEXT = {
       role: "Primary Role in Stack",
       bestFor: "Top Strengths"
     },
-    clickToInspect: "Click to inspect model →"
+    clickToInspect: "Click to inspect model →",
+    clickToInspectRetired: "View archived specs →"
   },
   zh: {
     brandSubtitle: "GEMINI 4 元素模型图鉴",
     heroTitle: "Gemini 模型元素周期表",
     heroDesc:
-      "Gemini 4 系列采用化学元素而非传统的版本号来命名模型。下方展示了完整的 118 号元素周期表——发光高亮的元素代表已发布的 Gemini 模型。点击任意高亮元素即可查看其能力梯队、思考预算（Thinking Budgets）与最佳适用场景。",
+      "Gemini 4 系列采用化学元素而非传统的版本号来命名模型。下方展示了完整的 118 号元素周期表——发光高亮的元素代表当前在役的 Gemini 模型，暗淡虚线框的元素代表已下架模型。点击任意高亮或已下架元素即可查看其能力梯队、思考预算（Thinking Budgets）与适用场景。",
     mythTitle: "核心误区解析：原子序数 ≠ 模型大小",
     mythText:
-      "与传统数字编号不同，原子序数更大并不代表模型更强！6 号碳（Carbon）实际上是最强的旗舰推理模型，而 18 号氩（Argon）和 10 号氖（Neon）则针对高效率推理与生产环境做了帕累托最优平衡。",
+      "与传统数字编号不同，原子序数更大并不代表模型更强！6 号碳（Carbon）实际上是最强的旗舰推理模型，而 10 号氖（Neon）以及已下架的 18 号氩（Argon）则针对生产效率与推理平衡做了优化。",
     filterLabel: "按使用场景高亮：",
     filters: {
-      all: "全部已点亮模型 (4)",
+      all: "全部在役模型 (3)",
       frontier: "长程规划与多智能体 (#6 C)",
-      architecture: "架构设计与深度分析 (#18 Ar)",
+      architecture: "架构设计与深度分析 (#18 Ar · 已下架)",
       production: "主力生产级研发 (#10 Ne)",
       fast: "极速执行与高频调用 (#1 H)",
       pair: "规划 + 执行黄金组合 (C + H)"
     },
     filterDescriptions: {
-      all: "在完整元素周期表中高亮显示当前全部 4 款 Gemini 4 元素模型。",
+      all: "在完整元素周期表中高亮显示当前 3 款在役 Gemini 4 元素模型（18 号氩 Argon 已下架并暗淡显示）。",
       frontier: "Carbon（6号·碳）专为最复杂的长程推理、多智能体协同（/swarm）以及科学发现与顶层架构设计打造。",
-      architecture: "Argon（18号·氩）在保持前沿推理深度的同时比 Carbon 消耗更少 Token，适合日常架构设计与低幻觉知识分析。",
+      architecture: "Gemini 4 Argon（18号·氩）现已下架。日常架构设计与深度研发建议迁移至 Carbon（#6 碳，深度推理）或 Neon（#10 氖，高能效生产级）。",
       production: "Neon（10号·氖）处于成本与性能的帕累托前沿，擅长复杂软件工程、数据分析建模与高可控性生产任务。",
       fast: "Hydrogen（1号·氢）是极速、高性价比的智能体执行器（Flash 继任者），支持从 low 到 xhigh 的灵活思考预算。",
       pair: "推荐多智能体范式：由 Carbon（#6 碳）担任顶层规划师（Planner），搭配 Hydrogen（#1 氢）作为高频高速执行器（Executor）。"
     },
     legendTitle: "梯队图例：",
     legendDimmed: "未命名元素 (114)",
+    retiredBadge: "已下架",
+    retiredTileTag: "已下架",
+    retiredNoticeTitle: "该模型已下架",
     compareBtn: "模型对比",
     compareCountSuffix: "已选",
     hierarchyTitle: "真实能力与梯队排序（按推理量级从高到低）",
-    hierarchySubtitle: "直观对比 4 款已点亮元素模型的真实能力定位，不再被原子序数误导",
+    hierarchySubtitle: "直观对比 3 款在役元素模型的真实能力定位，不再被原子序数误导（另附已下架的 Argon #18 供参考）",
     lanthanidesLabel: "57–71 镧系元素",
     actinidesLabel: "89–103 锕系元素",
     unclaimedBadge: "暂未用于 Gemini 命名",
-    unclaimedDesc: "该化学元素目前尚未被用作 Gemini 正式模型名称。请点击周期表中发光的元素（H 氢、C 碳、Ne 氖、Ar 氩）查看详情。",
+    unclaimedDesc: "该化学元素目前尚未被用作 Gemini 正式模型名称。请点击周期表中发光的元素（H 氢、C 碳、Ne 氖）查看在役模型，或点击暗淡的 Ar 氩查看已下架档案。",
     atomicNumberLabel: "原子序数",
     tierRankLabel: "能力量级排序",
     legacyEqLabel: "对应经典梯队",
@@ -124,7 +131,7 @@ window.UI_TEXT = {
     openCompareModal: "打开并排对比舱",
     closeLabel: "关闭",
     compareModalTitle: "反应舱：Gemini 元素模型并排对比",
-    compareModalSubtitle: "选择 2 至 4 款 Gemini 元素模型，直观对比它们的能力档位、思考预算与速度/成本权衡。",
+    compareModalSubtitle: "选择在役 Gemini 元素模型（也可勾选已下架的 Argon 供参考），直观对比它们的能力档位、思考预算与速度/成本权衡。",
     selectModelsPrompt: "点击下方按钮切换参与对比的模型：",
     metricLabels: {
       reasoning: "深度推理与长程规划",
@@ -143,7 +150,8 @@ window.UI_TEXT = {
       role: "技术栈核心角色",
       bestFor: "核心擅长领域"
     },
-    clickToInspect: "点击查看详情 →"
+    clickToInspect: "点击查看详情 →",
+    clickToInspectRetired: "查看下架档案 →"
   }
 };
 
@@ -188,7 +196,7 @@ window.GEMINI_MODELS = {
         "Tasks where getting the design right on the first try outweighs latency or token cost"
       ],
       whenToSwitch:
-        "If you need rapid iterative edits, high-volume batch processing, or lower token spend per turn, switch to Argon (#18) for daily deep work, Neon (#10) for lean production coding, or Hydrogen (#1) for fast execution loops.",
+        "If you need rapid iterative edits, high-volume batch processing, or lower token spend per turn, switch to Neon (#10) for lean production coding or Hydrogen (#1) for fast execution loops.",
       pairingTip:
         "Pair Carbon (#6) as the 'Architect/Planner' with Hydrogen (#1) as the 'Executor'. Let Carbon design the specification and verify edge cases while Hydrogen executes parallel file edits and test runs."
     },
@@ -209,7 +217,7 @@ window.GEMINI_MODELS = {
         "对首次成功率要求极高、推理深度优先于延迟的攻坚任务"
       ],
       whenToSwitch:
-        "如果你需要更快的单轮响应或更精简的输出 Token 消耗，日常深度设计可切换至 Argon（#18 氩），生产级高效研发可切换至 Neon（#10 氖），高频脚本与工具调用请使用 Hydrogen（#1 氢）。",
+        "如果你需要更快的单轮响应或更精简的输出 Token 消耗，生产级高效研发可切换至 Neon（#10 氖），高频脚本与工具调用请使用 Hydrogen（#1 氢）。",
       pairingTip:
         "黄金组合：让 Carbon（#6 碳）担任「总架构师 / 规划者」，拆解任务并审查边界条件；再交由 Hydrogen（#1 氢）并行执行代码修改与测试循环。"
     }
@@ -218,11 +226,13 @@ window.GEMINI_MODELS = {
     atomicNumber: 18,
     symbol: "Ar",
     id: "argon",
-    colorTheme: "violet", // Electric Violet glow
+    retired: true,
+    colorTheme: "violet", // Electric Violet glow (dimmed when retired)
     accentHex: "#a855f7",
-    capabilityRank: 2,
-    rankBadge: "#2 Efficient Frontier",
-    rankBadgeZh: "#2 高效前沿推理",
+    capabilityRank: null,
+    formerRank: 2,
+    rankBadge: "Retired · Former #2",
+    rankBadgeZh: "已下架 · 原 #2",
     workloads: ["architecture"],
     thinkingLevels: ["medium", "high"],
     defaultThinking: "high",
@@ -239,34 +249,38 @@ window.GEMINI_MODELS = {
     en: {
       modelName: "Gemini 4 Argon",
       elementName: "Argon",
-      tierName: "Efficient Frontier Reasoning",
-      shortTagline: "Deep domain analysis & architectural reasoning with disciplined token economy",
+      tierName: "Efficient Frontier Reasoning (Retired)",
+      retiredNotice:
+        "Gemini 4 Argon (#18) has been retired and is no longer available. For comparable workloads, migrate to Gemini 4 Carbon (#6) for deep architectural reasoning or Gemini 4 Neon (#10) for lean production engineering.",
+      shortTagline: "Retired model — previously offered deep domain analysis & architectural reasoning with disciplined token economy",
       legacyEquivalent: "Pro (High-Reasoning) Tier",
       tokenSpend: "Moderate (Spends significantly fewer tokens than Carbon)",
-      primaryRole: "Daily Lead Engineer & Knowledge Analyst",
+      primaryRole: "Retired · Former Daily Lead Engineer & Knowledge Analyst",
       whyElement:
-        "Argon is an inert noble gas widely used as a protective shielding atmosphere in precision welding and high-temperature crystal growth. Gemini 4 Argon (#18) provides a stable, low-hallucination reasoning environment for complex daily engineering without the heavy compute overhead of Carbon.",
+        "Argon is an inert noble gas widely used as a protective shielding atmosphere in precision welding and high-temperature crystal growth. Gemini 4 Argon (#18) previously provided a stable, low-hallucination reasoning environment for complex daily engineering without the heavy compute overhead of Carbon.",
       bestFor: [
         "Daily system architecture, code review, and full-stack feature implementation",
         "Low-hallucination domain analysis across large 1M-token document repositories",
         "Complex multi-step problem solving with adjustable medium/high thinking budgets",
-        "Developers who want near-Carbon intelligence at a sustainable everyday token cost"
+        "Developers who wanted near-Carbon intelligence at a sustainable everyday token cost"
       ],
       whenToSwitch:
-        "Move up to Carbon (#6) only for extreme multi-day orchestration or novel scientific problems; step across to Neon (#10) for faster end-to-end production turns or Hydrogen (#1) for high-frequency tool loops.",
+        "Since Argon (#18) is retired, migrate deep architectural planning to Carbon (#6) and switch everyday production coding & fast turnaround work to Neon (#10) or Hydrogen (#1).",
       pairingTip:
-        "Argon (#18) works great as your default primary coding & research model in IDE sessions, delegating repetitive search or test runs to Hydrogen (#1) subagents."
+        "Replacement Pattern: Use Carbon (#6) or Neon (#10) as your primary IDE coding & research model, delegating repetitive search or test runs to Hydrogen (#1) subagents."
     },
     zh: {
       modelName: "Gemini 4 Argon",
       elementName: "氩 (Argon)",
-      tierName: "高效前沿推理模型",
-      shortTagline: "兼具深度架构推理与优秀的 Token 经济性，适合全天候深度工作",
+      tierName: "高效前沿推理模型（已下架）",
+      retiredNotice:
+        "Gemini 4 Argon（#18 氩）现已下架，不再提供服务。同类任务建议迁移至 Gemini 4 Carbon（#6 碳，深度架构推理）或 Gemini 4 Neon（#10 氖，高能效生产级研发）。",
+      shortTagline: "已下架模型——曾兼具深度架构推理与优秀的 Token 经济性，适合全天候深度工作",
       legacyEquivalent: "Pro（深度推理增强版）梯队",
       tokenSpend: "适中（相比 Carbon 显著降低 Token 消耗）",
-      primaryRole: "全天候主力架构师 & 深度知识分析师",
+      primaryRole: "已下架 · 原全天候主力架构师 & 深度知识分析师",
       whyElement:
-        "氩气（Argon）是大气中含量最丰富的惰性保护气，常用于精密焊接与半导体晶体生长中的稳定保护层。Gemini 4 Argon（#18）正如其名，为复杂的日常研发与知识工作提供了稳定、低幻觉的高水准推理环境，同时避免了 Carbon 的高昂开销。",
+        "氩气（Argon）是大气中含量最丰富的惰性保护气，常用于精密焊接与半导体晶体生长中的稳定保护层。Gemini 4 Argon（#18）曾以此命名，为复杂的日常研发与知识工作提供稳定、低幻觉的高水准推理环境，同时避免 Carbon 的高昂开销。",
       bestFor: [
         "日常系统架构设计、深度代码审查（Code Review）与核心功能开发",
         "基于 100 万 Token 超长上下文的低幻觉专业文献与代码库分析",
@@ -274,9 +288,9 @@ window.GEMINI_MODELS = {
         "追求接近 Carbon 的推理质量、同时希望控制日常 Token 成本的主力开发者"
       ],
       whenToSwitch:
-        "遇到极高难度的跨天级大型规划时可升级至 Carbon（#6 碳）；若追求更紧凑的输出与更快的端到端完成速度，可尝试同为惰性气体家族的 Neon（#10 氖）。",
+        "鉴于 Argon（#18 氩）已下架，深度系统架构与长程推演请迁移至 Carbon（#6 碳），日常高能效生产开发请切换至同为惰性气体家族的 Neon（#10 氖）或 Hydrogen（#1 氢）。",
       pairingTip:
-        "Argon（#18 氩）非常适合作为 IDE 中的默认主模型（如 Gemini 4 Argon High），在主会话中把控方向，同时将批量检索或测试任务派发给 Hydrogen（#1 氢）子智能体。"
+        "替代建议：目前建议在 IDE 主会话中使用 Carbon（#6 碳）或 Neon（#10 氖）把控方向，同时将批量检索或测试任务派发给 Hydrogen（#1 氢）子智能体。"
     }
   },
   10: {
@@ -285,9 +299,9 @@ window.GEMINI_MODELS = {
     id: "neon",
     colorTheme: "emerald", // Vibrant Emerald / Teal-Green glow
     accentHex: "#10b981",
-    capabilityRank: 3,
-    rankBadge: "#3 Pareto Production",
-    rankBadgeZh: "#3 生产级帕累托最优",
+    capabilityRank: 2,
+    rankBadge: "#2 Pareto Production",
+    rankBadgeZh: "#2 生产级帕累托最优",
     workloads: ["production"],
     thinkingLevels: ["low", "medium", "high"],
     defaultThinking: "medium",
@@ -318,7 +332,7 @@ window.GEMINI_MODELS = {
         "Applications needing low fabrication rates and concise, actionable responses"
       ],
       whenToSwitch:
-        "Switch to Argon (#18) or Carbon (#6) when you need exhaustive architectural exploration, or drop to Hydrogen (#1) for high-parallelism background tasks and free-tier prototyping.",
+        "Switch to Carbon (#6) when you need exhaustive architectural exploration, or drop to Hydrogen (#1) for high-parallelism background tasks and free-tier prototyping.",
       pairingTip:
         "Use Neon (#10) for interactive user-facing coding assistants and enterprise pipelines where both response precision and wall-clock turnaround time are critical."
     },
@@ -339,7 +353,7 @@ window.GEMINI_MODELS = {
         "要求低编造率（Low Fabrication）且回答干净利落的生产级应用"
       ],
       whenToSwitch:
-        "需要极深度的发散性架构推演时可切换至 Argon（#18）或 Carbon（#6）；需要大规模并发执行低成本简单工具循环时可切换至 Hydrogen（#1）。",
+        "需要极深度的发散性架构推演时可切换至 Carbon（#6）；需要大规模并发执行低成本简单工具循环时可切换至 Hydrogen（#1）。",
       pairingTip:
         "Neon（#10 氖）是构建面向用户的交互式编程助手或企业自动化流水线时的性价比首选，兼具高准确率与干脆的响应节奏。"
     }
@@ -350,9 +364,9 @@ window.GEMINI_MODELS = {
     id: "hydrogen",
     colorTheme: "cyan", // Electric Cyan / Blue glow
     accentHex: "#06b6d4",
-    capabilityRank: 4,
-    rankBadge: "#4 Fast Agentic Executor",
-    rankBadgeZh: "#4 极速智能体执行器",
+    capabilityRank: 3,
+    rankBadge: "#3 Fast Agentic Executor",
+    rankBadgeZh: "#3 极速智能体执行器",
     workloads: ["fast", "pair"],
     thinkingLevels: ["low", "medium", "high", "xhigh"],
     defaultThinking: "low",
@@ -383,9 +397,9 @@ window.GEMINI_MODELS = {
         "Scale-up reasoning on demand using its 4 thinking levels (low, medium, high, and exclusive xhigh)"
       ],
       whenToSwitch:
-        "When a task requires holistic system redesign or subtle multi-file architectural trade-offs, escalate to Carbon (#6) or Argon (#18) instead of burning excessive retries.",
+        "When a task requires holistic system redesign or subtle multi-file architectural trade-offs, escalate to Carbon (#6) or Neon (#10) instead of burning excessive retries.",
       pairingTip:
-        "The ultimate Executor: spawn multiple Hydrogen (#1) workers under a Carbon (#6) or Argon (#18) coordinator to parallelize codebase exploration and test fixing at minimal cost."
+        "The ultimate Executor: spawn multiple Hydrogen (#1) workers under a Carbon (#6) or Neon (#10) coordinator to parallelize codebase exploration and test fixing at minimal cost."
     },
     zh: {
       modelName: "Gemini 4 Hydrogen",
@@ -404,15 +418,15 @@ window.GEMINI_MODELS = {
         "通过 low / medium / high / 独占 xhigh 四档思考预算按需弹性缩放算力"
       ],
       whenToSwitch:
-        "当任务涉及复杂的全局架构权衡或多模块长链条推演时，请交由 Carbon（#6 碳）或 Argon（#18 氩）先行规划，避免在执行层反复试错。",
+        "当任务涉及复杂的全局架构权衡或多模块长链条推演时，请交由 Carbon（#6 碳）或 Neon（#10 氖）先行规划，避免在执行层反复试错。",
       pairingTip:
-        "最佳执行拍档：在 Carbon（#6）或 Argon（#18）主控下并发启动多个 Hydrogen（#1）子智能体，以极低成本和超高并发完成代码探索与自动化修复。"
+        "最佳执行拍档：在 Carbon（#6）或 Neon（#10）主控下并发启动多个 Hydrogen（#1）子智能体，以极低成本和超高并发完成代码探索与自动化修复。"
     }
   }
 };
 
-// Capability rank order (Heaviest reasoning -> Fastest executor)
-window.CAPABILITY_ORDER = [6, 18, 10, 1];
+// Capability rank order (Active: Heaviest reasoning -> Fastest executor, followed by Retired reference)
+window.CAPABILITY_ORDER = [6, 10, 1, 18];
 
 // Compact 118 Elements definition: [atomicNumber, symbol, enName, zhName, group(1-18), period(1-7, or 8 for Lanthanides row, 9 for Actinides row)]
 window.ALL_ELEMENTS = [
