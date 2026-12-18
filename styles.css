@@ -43,6 +43,10 @@
   --cyan-soft: rgba(6, 182, 212, 0.16);
   --cyan-glow: rgba(6, 182, 212, 0.55);
 
+  --helium: #f472b6;
+  --helium-soft: rgba(244, 114, 182, 0.17);
+  --helium-glow: rgba(244, 114, 182, 0.55);
+
   --titanium: #60a5fa;
   --titanium-soft: rgba(96, 165, 250, 0.18);
   --titanium-glow: rgba(96, 165, 250, 0.55);
@@ -465,6 +469,14 @@ body {
   box-shadow: 0 0 8px var(--cyan);
 }
 
+.chip-helium {
+  border-color: rgba(244, 114, 182, 0.48);
+}
+.chip-helium .chip-dot {
+  background: var(--helium);
+  box-shadow: 0 0 8px var(--helium);
+}
+
 .chip-titanium {
   border-color: rgba(96, 165, 250, 0.48);
 }
@@ -659,6 +671,17 @@ body {
 .element-tile.theme-cyan:hover,
 .element-tile.theme-cyan.spotlighted {
   box-shadow: 0 0 28px var(--cyan-glow), 0 0 50px rgba(6, 182, 212, 0.3), inset 0 0 16px rgba(6, 182, 212, 0.28);
+}
+
+.element-tile.theme-helium {
+  background: linear-gradient(145deg, rgba(244, 114, 182, 0.3), rgba(15, 23, 42, 0.92));
+  border: 1.5px solid var(--helium);
+  box-shadow: 0 0 18px rgba(244, 114, 182, 0.4), inset 0 0 12px rgba(244, 114, 182, 0.2);
+  color: #fce7f3;
+}
+.element-tile.theme-helium:hover,
+.element-tile.theme-helium.spotlighted {
+  box-shadow: 0 0 28px var(--helium-glow), 0 0 50px rgba(244, 114, 182, 0.32), inset 0 0 16px rgba(244, 114, 182, 0.3);
 }
 
 .element-tile.theme-titanium {
@@ -866,6 +889,14 @@ body {
   box-shadow: 0 12px 30px rgba(6, 182, 212, 0.18);
 }
 
+.hierarchy-card.card-helium {
+  border-top: 3px solid var(--helium);
+}
+.hierarchy-card.card-helium:hover {
+  border-color: var(--helium);
+  box-shadow: 0 12px 30px rgba(244, 114, 182, 0.2);
+}
+
 .hierarchy-card.card-titanium {
   border-top: 3px solid var(--titanium);
 }
@@ -974,6 +1005,11 @@ body {
   border: 1px solid var(--cyan);
   color: #a5f3fc;
 }
+.card-helium .hcard-symbol-box {
+  background: var(--helium-soft);
+  border: 1px solid var(--helium);
+  color: #fbcfe8;
+}
 .card-titanium .hcard-symbol-box {
   background: var(--titanium-soft);
   border: 1px solid var(--titanium);
@@ -1032,12 +1068,15 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 0.78rem;
   padding-top: 6px;
 }
 
 .hcard-thinking-list {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 
@@ -1049,6 +1088,12 @@ body {
   background: rgba(255, 255, 255, 0.08);
   color: #e2e8f0;
   border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.thinking-chip.minimal {
+  border-color: var(--helium);
+  color: #f9a8d4;
+  background: rgba(244, 114, 182, 0.15);
 }
 
 .thinking-chip.xhigh {
@@ -1578,6 +1623,7 @@ body {
 
 /* Responsive Adjustments */
 @media (min-width: 1101px) {
+  .hierarchy-card.restricted-card,
   .hierarchy-card.retired-card {
     grid-column: 1 / -1;
     display: grid;
@@ -1587,6 +1633,7 @@ body {
     padding: 16px 22px;
   }
 
+  .hierarchy-card.restricted-card .hcard-mini-bars,
   .hierarchy-card.retired-card .hcard-mini-bars {
     border-top: none;
     padding-top: 0;
@@ -1594,6 +1641,7 @@ body {
     padding-left: 18px;
   }
 
+  .hierarchy-card.restricted-card .hcard-footer,
   .hierarchy-card.retired-card .hcard-footer {
     flex-direction: column;
     align-items: flex-end;
@@ -1609,6 +1657,7 @@ body {
   .hierarchy-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .hierarchy-card.restricted-card,
   .hierarchy-card.retired-card {
     grid-column: 1 / -1;
   }

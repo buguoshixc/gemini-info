@@ -2,34 +2,34 @@
 
 window.UI_TEXT = {
   en: {
-    brandSubtitle: "GEMINI 4 ELEMENT CATALOG",
+    brandSubtitle: "GEMINI ELEMENT MODEL CATALOG",
     heroTitle: "The Periodic Table of Gemini",
     heroDesc:
-      "Google names its frontier Gemini lineup after chemical elements instead of sequential version numbers. Explore the full periodic table below — glowing elements represent active Gemini models (including specialized restricted models like Titanium #22), while dimmed dashed elements represent retired models. Click any highlighted or retired element to inspect its tier, thinking budgets, and ideal workloads.",
+      "Google names its frontier Gemini lineup after chemical elements instead of sequential version numbers (and dropped the '4' prefix starting with Titanium and Helium). Explore the full periodic table below — glowing elements represent active Gemini models (including the new Helium #2 and specialized Titanium #22), while dimmed dashed elements represent retired models. Click any highlighted or retired element to inspect its tier, thinking budgets, and ideal workloads.",
     mythTitle: "Mythbuster: Atomic Number ≠ Model Size",
     mythText:
-      "Unlike traditional v1 → v2 numbering, a higher atomic number doesn't mean a larger general model. Carbon (#6) is the heaviest general frontier model, Titanium (#22) is a specialized cybersecurity model, and Neon (#10) — plus the now-retired Argon (#18) — optimize for production and reasoning efficiency.",
+      "Unlike traditional v1 → v2 numbering, a higher atomic number doesn't mean a larger general model. Carbon (#6) is the heaviest general frontier model, Titanium (#22) is a specialized cybersecurity model, Neon (#10) leads production efficiency, and Helium (#2) upgrades Hydrogen (#1) with 40%+ fewer output tokens.",
     filterLabel: "Spotlight by Workload:",
     filters: {
-      all: "All Active Models (4)",
+      all: "All Active Models (5)",
       frontier: "Deep Planning & Swarm (#6 C)",
       production: "Production Engineering (#10 Ne)",
-      fast: "Fast Agentic Loops (#1 H)",
+      fast: "Fast Agentic Loops (#2 He · #1 H)",
       security: "Cyber Defense & Red Teaming (#22 Ti)",
-      pair: "Planner + Executor Duo (C + H)",
+      pair: "Planner + Executor Duo (C + He)",
       architecture: "Architecture & Analysis (#18 Ar · Retired)"
     },
     filterDescriptions: {
-      all: "Showing 4 active Gemini element models lit up across the periodic table (3 general-purpose + Titanium #22 for cyber defense; Argon #18 is retired and dimmed).",
+      all: "Showing 5 active Gemini element models lit up across the periodic table (4 general-purpose including new Helium #2 + Titanium #22 for cyber defense; Argon #18 is retired and dimmed).",
       frontier: "Carbon (#6) handles the hardest long-horizon reasoning, multi-agent /swarm coordination, and scientific discovery.",
       production: "Neon (#10) sits at the Pareto frontier for production software engineering, analytical reasoning, and steerable workflows.",
-      fast: "Hydrogen (#1) is the ultra-fast, flat-rate agentic executor built for rapid tool-calling loops and everyday coding.",
+      fast: "Helium (#2) is Google's new high-efficiency successor to Hydrogen (#1) at the same $1.50/$7.50 pricing—delivering >40% fewer output tokens and 5 thinking levels (minimal to xhigh) for rapid agentic loops.",
       security: "Gemini Titanium (#22) is Google DeepMind's specialized frontier cybersecurity model for zero-day discovery, automated patching, malware reverse engineering, and red teaming (restricted via Fairwind Beacon).",
-      pair: "Recommended Multi-Agent Pattern: Pair Carbon (#6) as the strategic Planner/Orchestrator with Hydrogen (#1) as the high-speed Executor.",
+      pair: "Recommended Multi-Agent Pattern: Pair Carbon (#6) (or Neon #10) as the strategic Planner/Orchestrator with Helium (#2) as the high-speed, token-efficient Executor.",
       architecture: "Gemini 4 Argon (#18) has been retired. For daily architectural analysis and deep coding, use Carbon (#6) for maximum reasoning depth or Neon (#10) for high-efficiency production work."
     },
     legendTitle: "Tier Legend:",
-    legendDimmed: "Unclaimed Element (113)",
+    legendDimmed: "Unclaimed Element (112)",
     retiredBadge: "Retired",
     retiredTileTag: "Retired",
     retiredNoticeTitle: "Model Retired / Delisted",
@@ -39,11 +39,11 @@ window.UI_TEXT = {
     compareBtn: "Compare Models",
     compareCountSuffix: "selected",
     hierarchyTitle: "True Capability & Tier Hierarchy (Ordered by Raw Reasoning Weight)",
-    hierarchySubtitle: "How the 4 active Gemini elements position across general-purpose tiers and specialized cyber defense (plus retired Argon #18 for reference)",
+    hierarchySubtitle: "How the 5 active Gemini elements position across general-purpose tiers and specialized cyber defense (plus retired Argon #18 for reference)",
     lanthanidesLabel: "57–71 Lanthanides",
     actinidesLabel: "89–103 Actinides",
     unclaimedBadge: "Unclaimed by Gemini",
-    unclaimedDesc: "This chemical element has not yet been used as an official Gemini model name. Click any glowing tile (H, C, Ne, Ti) to inspect an active Gemini model, or dimmed Ar for retired model archives.",
+    unclaimedDesc: "This chemical element has not yet been used as an official Gemini model name. Click any glowing tile (H, He, C, Ne, Ti) to inspect an active Gemini model, or dimmed Ar for retired model archives.",
     atomicNumberLabel: "Atomic Number",
     tierRankLabel: "Capability Rank",
     legacyEqLabel: "Classic Tier Equivalent",
@@ -83,34 +83,34 @@ window.UI_TEXT = {
     clickToInspectRetired: "View archived specs →"
   },
   zh: {
-    brandSubtitle: "GEMINI 4 元素模型图鉴",
+    brandSubtitle: "GEMINI 元素模型图鉴",
     heroTitle: "Gemini 模型元素周期表",
     heroDesc:
-      "Google 采用化学元素而非传统的版本号来命名新一代 Gemini 模型。下方展示了完整的 118 号元素周期表——发光高亮的元素代表当前在役的 Gemini 模型（含网络安全专项模型 Titanium #22），暗淡虚线框的元素代表已下架模型。点击任意高亮或已下架元素即可查看其能力梯队、思考预算（Thinking Budgets）与适用场景。",
+      "Google 采用化学元素而非传统的版本号来命名新一代 Gemini 模型（自 Titanium 与 Helium 起已正式取消数字代际前缀）。下方展示了完整的 118 号元素周期表——发光高亮的元素代表当前在役的 Gemini 模型（含全新发布的 Helium #2 与网络安全专项 Titanium #22），暗淡虚线框的元素代表已下架模型。点击任意高亮或已下架元素即可查看其能力梯队、思考预算（Thinking Budgets）与适用场景。",
     mythTitle: "核心误区解析：原子序数 ≠ 模型大小",
     mythText:
-      "与传统数字编号不同，原子序数更大并不代表通用模型更强！6 号碳（Carbon）是通用最强旗舰推理模型，22 号钛（Titanium）是网络安全专项前沿模型，而 10 号氖（Neon）及已下架的 18 号氩（Argon）则针对生产效率与推理平衡做了优化。",
+      "与传统数字编号不同，原子序数更大并不代表通用模型更强！6 号碳（Carbon）是通用最强旗舰推理模型，22 号钛（Titanium）是网络安全专项前沿模型，10 号氖（Neon）主打生产级高能效，而最新发布的 2 号氦（Helium）则以减少 40%+ 输出 Token 的极致效率接棒 1 号氢（Hydrogen）。",
     filterLabel: "按使用场景高亮：",
     filters: {
-      all: "全部在役模型 (4)",
+      all: "全部在役模型 (5)",
       frontier: "长程规划与多智能体 (#6 C)",
       production: "主力生产级研发 (#10 Ne)",
-      fast: "极速执行与高频调用 (#1 H)",
+      fast: "极速执行与高频调用 (#2 He · #1 H)",
       security: "网络安全与攻防演练 (#22 Ti)",
-      pair: "规划 + 执行黄金组合 (C + H)",
+      pair: "规划 + 执行黄金组合 (C + He)",
       architecture: "架构设计与深度分析 (#18 Ar · 已下架)"
     },
     filterDescriptions: {
-      all: "在完整元素周期表中高亮显示当前 4 款在役 Gemini 元素模型（3 款通用梯队 + 22 号钛 Titanium 网络安全专项；18 号氩 Argon 已下架并暗淡显示）。",
+      all: "在完整元素周期表中高亮显示当前 5 款在役 Gemini 元素模型（4 款通用梯队含全新 2 号氦 Helium + 22 号钛 Titanium 网络安全专项；18 号氩 Argon 已下架并暗淡显示）。",
       frontier: "Carbon（6号·碳）专为最复杂的长程推理、多智能体协同（/swarm）以及科学发现与顶层架构设计打造。",
       production: "Neon（10号·氖）处于成本与性能的帕累托前沿，擅长复杂软件工程、数据分析建模与高可控性生产任务。",
-      fast: "Hydrogen（1号·氢）是极速、高性价比的智能体执行器（Flash 继任者），支持从 low 到 xhigh 的灵活思考预算。",
+      fast: "Helium（2号·氦）是 Hydrogen（1号·氢）的新一代高能效继任者，维持 $1.50/$7.50 相同定价，输出 Token 减少超 40%，并支持 minimal 至 xhigh 五档思考预算。",
       security: "Gemini Titanium（22号·钛）是 Google DeepMind 推出的前沿网络安全专项模型，擅长零日漏洞挖掘、自动补丁修复、恶意软件逆向与 AI 红队演练（通过 Fairwind Beacon 定向开放）。",
-      pair: "推荐多智能体范式：由 Carbon（#6 碳）担任顶层规划师（Planner），搭配 Hydrogen（#1 氢）作为高频高速执行器（Executor）。",
+      pair: "推荐多智能体范式：由 Carbon（#6 碳）或 Neon（#10 氖）担任顶层规划师（Planner），搭配 Helium（#2 氦）作为高频高速、低 Token 消耗的执行器（Executor）。",
       architecture: "Gemini 4 Argon（18号·氩）现已下架。日常架构设计与深度研发建议迁移至 Carbon（#6 碳，深度推理）或 Neon（#10 氖，高能效生产级）。"
     },
     legendTitle: "梯队图例：",
-    legendDimmed: "未命名元素 (113)",
+    legendDimmed: "未命名元素 (112)",
     retiredBadge: "已下架",
     retiredTileTag: "已下架",
     retiredNoticeTitle: "该模型已下架",
@@ -120,11 +120,11 @@ window.UI_TEXT = {
     compareBtn: "模型对比",
     compareCountSuffix: "已选",
     hierarchyTitle: "真实能力与梯队排序（按推理量级从高到低）",
-    hierarchySubtitle: "直观对比 4 款在役元素模型的真实能力定位与专项分工，不再被原子序数误导（另附已下架的 Argon #18 供参考）",
+    hierarchySubtitle: "直观对比 5 款在役元素模型的真实能力定位与专项分工，不再被原子序数误导（另附已下架的 Argon #18 供参考）",
     lanthanidesLabel: "57–71 镧系元素",
     actinidesLabel: "89–103 锕系元素",
     unclaimedBadge: "暂未用于 Gemini 命名",
-    unclaimedDesc: "该化学元素目前尚未被用作 Gemini 正式模型名称。请点击周期表中发光的元素（H 氢、C 碳、Ne 氖、Ti 钛）查看在役模型，或点击暗淡的 Ar 氩查看已下架档案。",
+    unclaimedDesc: "该化学元素目前尚未被用作 Gemini 正式模型名称。请点击周期表中发光的元素（H 氢、He 氦、C 碳、Ne 氖、Ti 钛）查看在役模型，或点击暗淡的 Ar 氩查看已下架档案。",
     atomicNumberLabel: "原子序数",
     tierRankLabel: "能力量级排序",
     legacyEqLabel: "对应经典梯队",
@@ -206,9 +206,9 @@ window.GEMINI_MODELS = {
         "Tasks where getting the design right on the first try outweighs latency or token cost"
       ],
       whenToSwitch:
-        "If you need rapid iterative edits, high-volume batch processing, or lower token spend per turn, switch to Neon (#10) for lean production coding or Hydrogen (#1) for fast execution loops.",
+        "If you need rapid iterative edits, high-volume batch processing, or lower token spend per turn, switch to Neon (#10) for lean production coding or Helium (#2) for ultra-efficient fast execution loops.",
       pairingTip:
-        "Pair Carbon (#6) as the 'Architect/Planner' with Hydrogen (#1) as the 'Executor'. Let Carbon design the specification and verify edge cases while Hydrogen executes parallel file edits and test runs."
+        "Pair Carbon (#6) as the 'Architect/Planner' with Helium (#2) as the 'Executor'. Let Carbon design the specification and verify edge cases while Helium executes parallel file edits and test runs with 40%+ fewer output tokens."
     },
     zh: {
       modelName: "Gemini 4 Carbon",
@@ -227,9 +227,9 @@ window.GEMINI_MODELS = {
         "对首次成功率要求极高、推理深度优先于延迟的攻坚任务"
       ],
       whenToSwitch:
-        "如果你需要更快的单轮响应或更精简的输出 Token 消耗，生产级高效研发可切换至 Neon（#10 氖），高频脚本与工具调用请使用 Hydrogen（#1 氢）。",
+        "如果你需要更快的单轮响应或更精简的输出 Token 消耗，生产级高效研发可切换至 Neon（#10 氖），高频脚本与并发工具调用请首选 Helium（#2 氦）。",
       pairingTip:
-        "黄金组合：让 Carbon（#6 碳）担任「总架构师 / 规划者」，拆解任务并审查边界条件；再交由 Hydrogen（#1 氢）并行执行代码修改与测试循环。"
+        "黄金组合：让 Carbon（#6 碳）担任「总架构师 / 规划者」，拆解任务并审查边界条件；再交由 Helium（#2 氦）以精简 40%+ 输出 Token 的高能效并行执行代码修改与测试循环。"
     }
   },
   18: {
@@ -275,9 +275,9 @@ window.GEMINI_MODELS = {
         "Developers who wanted near-Carbon intelligence at a sustainable everyday token cost"
       ],
       whenToSwitch:
-        "Since Argon (#18) is retired, migrate deep architectural planning to Carbon (#6) and switch everyday production coding & fast turnaround work to Neon (#10) or Hydrogen (#1).",
+        "Since Argon (#18) is retired, migrate deep architectural planning to Carbon (#6) and switch everyday production coding & fast turnaround work to Neon (#10) or Helium (#2).",
       pairingTip:
-        "Replacement Pattern: Use Carbon (#6) or Neon (#10) as your primary IDE coding & research model, delegating repetitive search or test runs to Hydrogen (#1) subagents."
+        "Replacement Pattern: Use Carbon (#6) or Neon (#10) as your primary IDE coding & research model, delegating repetitive search or test runs to Helium (#2) subagents."
     },
     zh: {
       modelName: "Gemini 4 Argon",
@@ -298,9 +298,9 @@ window.GEMINI_MODELS = {
         "追求接近 Carbon 的推理质量、同时希望控制日常 Token 成本的主力开发者"
       ],
       whenToSwitch:
-        "鉴于 Argon（#18 氩）已下架，深度系统架构与长程推演请迁移至 Carbon（#6 碳），日常高能效生产开发请切换至同为惰性气体家族的 Neon（#10 氖）或 Hydrogen（#1 氢）。",
+        "鉴于 Argon（#18 氩）已下架，深度系统架构与长程推演请迁移至 Carbon（#6 碳），日常高能效生产开发请切换至同为惰性气体家族的 Neon（#10 氖）或 Helium（#2 氦）。",
       pairingTip:
-        "替代建议：目前建议在 IDE 主会话中使用 Carbon（#6 碳）或 Neon（#10 氖）把控方向，同时将批量检索或测试任务派发给 Hydrogen（#1 氢）子智能体。"
+        "替代建议：目前建议在 IDE 主会话中使用 Carbon（#6 碳）或 Neon（#10 氖）把控方向，同时将批量检索或测试任务派发给 Helium（#2 氦）子智能体。"
     }
   },
   10: {
@@ -342,9 +342,9 @@ window.GEMINI_MODELS = {
         "Applications needing low fabrication rates and concise, actionable responses"
       ],
       whenToSwitch:
-        "Switch to Carbon (#6) when you need exhaustive architectural exploration, or drop to Hydrogen (#1) for high-parallelism background tasks and free-tier prototyping.",
+        "Switch to Carbon (#6) when you need exhaustive architectural exploration, or drop to Helium (#2) for high-parallelism background subagents, minimal-latency routing, and lower-cost coding loops.",
       pairingTip:
-        "Use Neon (#10) for interactive user-facing coding assistants and enterprise pipelines where both response precision and wall-clock turnaround time are critical."
+        "Use Neon (#10) as the interactive lead planner in Antigravity or enterprise pipelines, fanning out parallel file edits and high-volume sub-tasks to Helium (#2) workers."
     },
     zh: {
       modelName: "Gemini 4 Neon",
@@ -363,9 +363,74 @@ window.GEMINI_MODELS = {
         "要求低编造率（Low Fabrication）且回答干净利落的生产级应用"
       ],
       whenToSwitch:
-        "需要极深度的发散性架构推演时可切换至 Carbon（#6）；需要大规模并发执行低成本简单工具循环时可切换至 Hydrogen（#1）。",
+        "需要极深度的发散性架构推演时可切换至 Carbon（#6）；需要大规模并发执行低成本工具循环或超低延迟路由时，建议切换至全新 Helium（#2 氦）。",
       pairingTip:
-        "Neon（#10 氖）是构建面向用户的交互式编程助手或企业自动化流水线时的性价比首选，兼具高准确率与干脆的响应节奏。"
+        "在 Antigravity 或企业自动化流水线中，使用 Neon（#10 氖）把控主线规划与复杂分析，再将高并发子任务扇出给 Helium（#2 氦）执行，兼顾精度与速度。"
+    }
+  },
+  2: {
+    atomicNumber: 2,
+    symbol: "He",
+    id: "helium",
+    colorTheme: "helium", // Luminous Helium Plasma Rose-Pink glow
+    accentHex: "#f472b6",
+    capabilityRank: 3,
+    rankBadge: "#3 Fast High-Efficiency",
+    rankBadgeZh: "#3 极速高能效执行器",
+    workloads: ["fast", "pair"],
+    thinkingLevels: ["minimal", "low", "medium", "high", "xhigh"],
+    defaultThinking: "high",
+    contextWindow: "1M Tokens (Flat-Rate)",
+    modalities: ["Text", "Code", "Images", "Audio", "Video", "PDF/Docs"],
+    modalitiesZh: ["文本", "代码", "图像", "音频", "视频", "PDF/文档"],
+    metrics: {
+      reasoning: 86,
+      coding: 93,
+      speed: 99,
+      efficiency: 99,
+      steerability: 94
+    },
+    en: {
+      modelName: "Gemini Helium",
+      elementName: "Helium",
+      tierName: "High-Efficiency Fast Agentic Executor",
+      shortTagline: "Direct successor to Hydrogen (dropping the '4' prefix): >40% fewer output tokens, 5 thinking levels & same $1.50/$7.50 pricing",
+      legacyEquivalent: "Flash Successor (Next-Gen High-Efficiency)",
+      tokenSpend: "Ultra-Lean ($1.50 / $7.50 per 1M tokens; >40% fewer output tokens & 20–30% lower live coding cost vs Hydrogen; 95% auto cache discount)",
+      primaryRole: "Primary High-Speed Agentic Executor, Coder & Parallel Subagent Worker",
+      whyElement:
+        "Helium (#2) crowns the top-right corner of the periodic table as the lightest noble gas—sitting directly above Neon (#10) and Argon (#18). Unlike reactive Hydrogen (#1), Helium's closed electron shell symbolizes disciplined stability and effortless lift: delivering top-tier speed with over 40% fewer redundant output tokens, while inaugurating Google's simplified naming without the '4' prefix.",
+      bestFor: [
+        "High-volume agentic coding & parallel subagent fleets (18.9% on SWE-sweep with Antigravity parallel subagents vs Hydrogen's 13.5%)",
+        "Cost-sensitive developer loops: 20–30% lower live coding costs, 40% fewer reverted edits, and 54% fewer repeat file reads",
+        "Fine-grained latency control across 5 thinking levels—from near-zero-reasoning 'minimal' routing up to 2× faster 'xhigh' turns",
+        "Everyday multimodal workflows, WebDev (1,755 Code Arena, +56 over Hydrogen), and business automation (52% Zapier AutomationBench v1.5)"
+      ],
+      whenToSwitch:
+        "Escalate to Carbon (#6) for multi-day architectural planning and frontier scientific reasoning, or Neon (#10) when you want heavier production-grade synthesis. For authorized cybersecurity research, use Titanium (#22).",
+      pairingTip:
+        "Default Modern Duo: Run Carbon (#6) or Neon (#10) as your strategic Planner/Lead in Antigravity and dispatch Helium (#2) workers in parallel—matching or exceeding Hydrogen's intelligence (55 vs 50 on Intelligence Index v5.1) at far lower token burn."
+    },
+    zh: {
+      modelName: "Gemini Helium",
+      elementName: "氦 (Helium)",
+      tierName: "新一代极速高能效智能体模型",
+      shortTagline: "Hydrogen 的直接升级继任者（取消 4 代前缀）：同价位下输出 Token 减少超 40%，新增 minimal 五档思考预算",
+      legacyEquivalent: "新一代高能效 Flash 梯队（Hydrogen 继任者）",
+      tokenSpend: "极致精简（输入 $1.50 / 输出 $7.50 每百万 Token；输出较 Hydrogen 减少 40%+，实时编程成本降 20%–30%，支持 95% 自动上下文缓存折扣）",
+      primaryRole: "首选高速智能体执行器、高能效编程主力 & 并发子智能体",
+      whyElement:
+        "氦（Helium，#2）高居元素周期表右上角，是最轻的惰性气体，正位于氖（#10）与氩（#18）之上。相较于活泼易燃的氢（#1），氦的满壳层电子结构象征着极致的稳定、轻盈与克制——在保持火箭级响应速度的同时砍掉 40%+ 冗余输出 Token，并延续了取消数字代际前缀的全新简洁命名体系。",
+      bestFor: [
+        "高并发智能体编程与子智能体集群（Antigravity 并发 SWE-sweep 达 18.9%，显著领先 Hydrogen 的 13.5%）",
+        "高性价比日常研发循环：实时编程综合成本降低 20%–30%，代码回滚率下降 40%，重复读文件减少 54%",
+        "五档思考预算精细调控：新增近乎关闭推理的 minimal 极速路由档，xhigh 深度推理单轮速度提升最高 2 倍",
+        "多模态高频任务、Web 开发（Code Arena 1,755 分，较 Hydrogen 提升 56 分）与自动化工作流（Zapier AutomationBench v1.5 达 52%）"
+      ],
+      whenToSwitch:
+        "面对跨天级顶层系统架构设计或极限长程推演时，请升级至 Carbon（#6 碳）；需要更稳重的企业级结构化生产分析时可选 Neon（#10 氖）；合规网络安全攻防请使用 Titanium（#22 钛）。",
+      pairingTip:
+        "新一代黄金搭档：在 Antigravity 中由 Carbon（#6 碳）或 Neon（#10 氖）担任顶层规划主控，并发调度 Helium（#2 氦）子智能体执行——在 Intelligence Index v5.1 提升至 55 分（Hydrogen 为 50）的同时大幅压缩 Token 开销。"
     }
   },
   1: {
@@ -374,10 +439,10 @@ window.GEMINI_MODELS = {
     id: "hydrogen",
     colorTheme: "cyan", // Electric Cyan / Blue glow
     accentHex: "#06b6d4",
-    capabilityRank: 3,
-    rankBadge: "#3 Fast Agentic Executor",
-    rankBadgeZh: "#3 极速智能体执行器",
-    workloads: ["fast", "pair"],
+    capabilityRank: 4,
+    rankBadge: "#4 Fast Executor · Legacy",
+    rankBadgeZh: "#4 极速执行器 · 上一代",
+    workloads: ["fast"],
     thinkingLevels: ["low", "medium", "high", "xhigh"],
     defaultThinking: "low",
     contextWindow: "1M Tokens (Flat-Rate)",
@@ -386,51 +451,51 @@ window.GEMINI_MODELS = {
     metrics: {
       reasoning: 82,
       coding: 89,
-      speed: 99,
-      efficiency: 98,
+      speed: 98,
+      efficiency: 94,
       steerability: 91
     },
     en: {
       modelName: "Gemini 4 Hydrogen",
       elementName: "Hydrogen",
-      tierName: "Fast, Cost-Efficient Agentic Executor",
-      shortTagline: "Distilled from Carbon for high-velocity execution loops, tool calling, and scale",
-      legacyEquivalent: "Flash / Flash-Lite Successor",
-      tokenSpend: "Ultra-Low Cost (Flat-rate pricing across the entire 1M context window)",
-      primaryRole: "High-Speed Agentic Executor & Subagent Worker",
+      tierName: "Fast Agentic Executor (Succeeded by Helium)",
+      shortTagline: "First-wave fast executor distilled from Carbon — still active on API, now succeeded by Helium (#2) at the same price",
+      legacyEquivalent: "Flash / Flash-Lite Successor (Gen 1)",
+      tokenSpend: "Low Cost ($1.50 / $7.50 per 1M tokens flat-rate; Helium #2 offers >40% fewer output tokens at the same rate)",
+      primaryRole: "Legacy Fast Agentic Executor & Existing API Workloads",
       whyElement:
-        "Hydrogen (#1) is the lightest, fastest-moving, and most abundant element in the universe—and high-energy rocket fuel. Distilled from Carbon, Gemini 4 Hydrogen powers rapid execution loops, background workers, and high-frequency coding edits, while offering an exclusive 'xhigh' thinking mode when extra punch is needed.",
+        "Hydrogen (#1) is the lightest, fastest-moving, and most abundant element in the universe—and high-energy rocket fuel. Distilled from Carbon, Gemini 4 Hydrogen pioneered rapid agentic execution loops and the 'xhigh' thinking tier before passing the torch to Helium (#2).",
       bestFor: [
+        "Existing production integrations pinned to `gemini-4-hydrogen` while migrating to Helium (#2)",
         "Rapid agentic tool-calling loops: editing files, running tests, and grepping codebases",
-        "Parallel subagent fan-out tasks where dozens of workers run simultaneously",
-        "Everyday coding, UI prototyping, summarization, and free-tier API workloads",
-        "Scale-up reasoning on demand using its 4 thinking levels (low, medium, high, and exclusive xhigh)"
+        "Parallel subagent fan-out tasks and everyday coding with flat-rate 1M context pricing",
+        "On-demand reasoning scaling across 4 thinking levels (low, medium, high, and xhigh)"
       ],
       whenToSwitch:
-        "When a task requires holistic system redesign or subtle multi-file architectural trade-offs, escalate to Carbon (#6) or Neon (#10) instead of burning excessive retries.",
+        "For all new fast-tier and agentic coding workloads, upgrade directly to Gemini Helium (#2)—it keeps the exact same $1.50/$7.50 pricing while adding a 'minimal' thinking tier, cutting output tokens by >40%, and boosting coding accuracy.",
       pairingTip:
-        "The ultimate Executor: spawn multiple Hydrogen (#1) workers under a Carbon (#6) or Neon (#10) coordinator to parallelize codebase exploration and test fixing at minimal cost."
+        "Migration Tip: If your multi-agent pipeline currently pairs Carbon (#6) or Neon (#10) with Hydrogen (#1) workers, swapping the executor to Helium (#2) delivers faster turns and 20–30% lower live coding spend."
     },
     zh: {
       modelName: "Gemini 4 Hydrogen",
       elementName: "氢 (Hydrogen)",
-      tierName: "极速高性价比智能体执行模型",
-      shortTagline: "由 Carbon 蒸馏而来的极速推进燃料，专为高频工具调用与并发执行循环打造",
-      legacyEquivalent: "Flash / 高速智能体梯队（Flash 继任者）",
-      tokenSpend: "极低成本（100 万上下文窗口内采用平坦化定价）",
-      primaryRole: "高速智能体执行器（Executor）& 并发子智能体",
+      tierName: "极速智能体执行模型（已被 Helium 接棒）",
+      shortTagline: "由 Carbon 蒸馏而来的初代极速执行燃料——API 仍在役，现已由同价位更高能效的 Helium（#2）接棒",
+      legacyEquivalent: "Flash 初代元素继任者",
+      tokenSpend: "低成本（输入 $1.50 / 输出 $7.50 平坦定价；同价位下新发布的 Helium #2 可省 40%+ 输出 Token）",
+      primaryRole: "存量高速智能体执行器 & 兼容既有 API 流水线",
       whyElement:
-        "氢（Hydrogen，#1）是宇宙中最轻、运动最快、含量最丰富的元素，也是高能火箭推进燃料。由 Carbon 蒸馏而来的 Gemini 4 Hydrogen 专为高速执行循环而生，不仅在 low 模式下响应如闪电，还独占了 xhigh 四档思考预算，必要时可爆发超强单点突破力。",
+        "氢（Hydrogen，#1）是宇宙中最轻、运动最快、含量最丰富的元素，也是高能火箭推进燃料。由 Carbon 蒸馏而来的 Gemini 4 Hydrogen 率先开创了元素系列高速执行循环与 xhigh 思考档位，现已将主力接力棒交给更精炼稳定的氦（Helium，#2）。",
       bestFor: [
+        "已锁定 `gemini-4-hydrogen` 模型标识的存量生产流水线平滑运行与灰度迁移",
         "高频智能体工具调用循环：批量读写代码、运行终端测试、全文检索",
-        "大规模并发子智能体（Subagents / Workflows）扇出任务",
-        "日常敏捷编程、前端原型构建、文档摘要及免费/高并发 API 场景",
-        "通过 low / medium / high / 独占 xhigh 四档思考预算按需弹性缩放算力"
+        "大规模并发子智能体扇出任务与百万上下文平坦化定价场景",
+        "通过 low / medium / high / xhigh 四档思考预算按需弹性缩放算力"
       ],
       whenToSwitch:
-        "当任务涉及复杂的全局架构权衡或多模块长链条推演时，请交由 Carbon（#6 碳）或 Neon（#10 氖）先行规划，避免在执行层反复试错。",
+        "所有新建的高速与智能体编程任务均建议直接升级至 Gemini Helium（#2 氦）——保持完全相同的 $1.50/$7.50 定价，同时新增 minimal 极速档、减少 40%+ 输出 Token 并全面提升编码表现。",
       pairingTip:
-        "最佳执行拍档：在 Carbon（#6）或 Neon（#10）主控下并发启动多个 Hydrogen（#1）子智能体，以极低成本和超高并发完成代码探索与自动化修复。"
+        "升级建议：若你的多智能体工作流目前采用 Carbon（#6）或 Neon（#10）搭配 Hydrogen（#1），将执行层替换为 Helium（#2）即可在同等单价下降低 20%–30% 实时编码开销。"
     }
   },
   22: {
@@ -475,9 +540,9 @@ window.GEMINI_MODELS = {
         "High-volume Security Operations (SecOps) alert triage, root-cause tracing, and proactive AI red teaming"
       ],
       whenToSwitch:
-        "Titanium (#22) is strictly gated under Fairwind Beacon and purpose-built for authorized security teams. For general software engineering, architecture, or public API workloads, use Carbon (#6), Neon (#10), or Hydrogen (#1).",
+        "Titanium (#22) is strictly gated under Fairwind Beacon and purpose-built for authorized security teams. For general software engineering, architecture, or public API workloads, use Carbon (#6), Neon (#10), or Helium (#2).",
       pairingTip:
-        "Authorized Cyber Defense Pipeline: Deploy Titanium (#22) inside CodeMender or vetted red-team agents to discover, verify, and patch critical vulnerabilities, while Neon (#10) or Hydrogen (#1) handles standard CI/CD integration and reporting."
+        "Authorized Cyber Defense Pipeline: Deploy Titanium (#22) inside CodeMender or vetted red-team agents to discover, verify, and patch critical vulnerabilities, while Neon (#10) or Helium (#2) handles standard CI/CD integration and reporting."
     },
     zh: {
       modelName: "Gemini Titanium",
@@ -498,15 +563,15 @@ window.GEMINI_MODELS = {
         "高并发安全运营（SecOps）告警分诊、入侵根因溯源及针对其他 AI 系统的红队安全演练"
       ],
       whenToSwitch:
-        "Titanium（#22 钛）受 Fairwind Beacon 计划严格管控，仅面向授权安全团队。常规软件研发、通用架构设计或公开 API 应用请使用 Carbon（#6 碳）、Neon（#10 氖）或 Hydrogen（#1 氢）。",
+        "Titanium（#22 钛）受 Fairwind Beacon 计划严格管控，仅面向授权安全团队。常规软件研发、通用架构设计或公开 API 应用请使用 Carbon（#6 碳）、Neon（#10 氖）或 Helium（#2 氦）。",
       pairingTip:
-        "授权安全防御流水线：在合规环境中将 Titanium（#22 钛）接入 CodeMender 或自动化红队智能体负责漏洞发现、复现与补丁修复，由 Neon（#10 氖）或 Hydrogen（#1 氢）协同处理常规 CI/CD 集成与报告整理。"
+        "授权安全防御流水线：在合规环境中将 Titanium（#22 钛）接入 CodeMender 或自动化红队智能体负责漏洞发现、复现与补丁修复，由 Neon（#10 氖）或 Helium（#2 氦）协同处理常规 CI/CD 集成与报告整理。"
     }
   }
 };
 
 // Capability rank order (Active general tiers: Heaviest -> Fastest, Specialized Active, followed by Retired reference)
-window.CAPABILITY_ORDER = [6, 10, 1, 22, 18];
+window.CAPABILITY_ORDER = [6, 10, 2, 1, 22, 18];
 
 // Compact 118 Elements definition: [atomicNumber, symbol, enName, zhName, group(1-18), period(1-7, or 8 for Lanthanides row, 9 for Actinides row)]
 window.ALL_ELEMENTS = [

@@ -5,7 +5,7 @@
     lang: "en",
     activeFilter: "all",
     selectedAtomicNumber: null, // Currently inspected model in drawer
-    compareSet: [6, 10, 1, 22], // Default compared active models in Reaction Chamber
+    compareSet: [6, 10, 2, 22], // Default compared active models in Reaction Chamber
     tooltipTimer: null
   };
 
@@ -47,6 +47,13 @@
 
   function t() {
     return window.UI_TEXT[state.lang];
+  }
+
+  function thinkingChipClass(lvl) {
+    if (lvl === "minimal") return "minimal";
+    if (lvl === "xhigh") return "xhigh";
+    if (lvl === "governed") return "governed";
+    return "";
   }
 
   // Render static/dynamic UI copy for current language
@@ -313,7 +320,7 @@
     });
   }
 
-  // Show subtle toast/tooltip when clicking any of the 113 dimmed unclaimed elements
+  // Show subtle toast/tooltip when clicking any of the 112 dimmed unclaimed elements
   function showUnclaimedTooltip(elData) {
     const copy = t();
     const elTitle =
@@ -339,7 +346,7 @@
     }, 3600);
   }
 
-  // Render the True Capability Hierarchy Cards below the Periodic Table (Active: Carbon #6 -> Neon #10 -> Hydrogen #1 -> Titanium #22, plus retired Argon #18)
+  // Render the True Capability Hierarchy Cards below the Periodic Table (Active: Carbon #6 -> Neon #10 -> Helium #2 -> Hydrogen #1, Specialized Titanium #22, plus retired Argon #18)
   function renderHierarchyCards() {
     hierarchyGridEl.innerHTML = "";
     const copy = t();
@@ -355,12 +362,12 @@
       const inspectLabel = isRetired ? copy.clickToInspectRetired : copy.clickToInspect;
 
       const card = document.createElement("article");
-      card.className = `hierarchy-card card-${model.colorTheme} ${isRetired ? "retired-card" : ""}`.trim();
+      card.className = `hierarchy-card card-${model.colorTheme} ${isRetired ? "retired-card" : ""} ${isRestricted ? "restricted-card" : ""}`.trim();
       card.setAttribute("role", "button");
       card.setAttribute("tabindex", "0");
 
       const thinkingChipsHtml = model.thinkingLevels
-        .map((lvl) => `<span class="thinking-chip ${lvl === "xhigh" ? "xhigh" : lvl === "governed" ? "governed" : ""}">${lvl}</span>`)
+        .map((lvl) => `<span class="thinking-chip ${thinkingChipClass(lvl)}">${lvl}</span>`)
         .join("");
 
       card.innerHTML = `
@@ -472,7 +479,7 @@
 
     const thinkingBadgesEl = document.getElementById("drawer-thinking-badges");
     thinkingBadgesEl.innerHTML = model.thinkingLevels
-      .map((lvl) => `<span class="thinking-chip ${lvl === "xhigh" ? "xhigh" : lvl === "governed" ? "governed" : ""}">${lvl}</span>`)
+      .map((lvl) => `<span class="thinking-chip ${thinkingChipClass(lvl)}">${lvl}</span>`)
       .join("");
 
     const modalitiesList = state.lang === "zh" ? model.modalitiesZh : model.modalities;
@@ -616,7 +623,7 @@
         : `3px solid ${model.accentHex}`;
 
       const thinkingHtml = model.thinkingLevels
-        .map((lvl) => `<span class="thinking-chip ${lvl === "xhigh" ? "xhigh" : lvl === "governed" ? "governed" : ""}">${lvl}</span>`)
+        .map((lvl) => `<span class="thinking-chip ${thinkingChipClass(lvl)}">${lvl}</span>`)
         .join("");
 
       const metricKeys = ["reasoning", "coding", "speed", "efficiency", "steerability"];
