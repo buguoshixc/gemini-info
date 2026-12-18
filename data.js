@@ -5,40 +5,45 @@ window.UI_TEXT = {
     brandSubtitle: "GEMINI 4 ELEMENT CATALOG",
     heroTitle: "The Periodic Table of Gemini",
     heroDesc:
-      "Google names the Gemini 4 lineup after chemical elements instead of sequential version numbers. Explore the full periodic table below — glowing elements represent active Gemini models, while dimmed dashed elements represent retired models. Click any highlighted or retired element to inspect its tier, thinking budgets, and ideal workloads.",
+      "Google names its frontier Gemini lineup after chemical elements instead of sequential version numbers. Explore the full periodic table below — glowing elements represent active Gemini models (including specialized restricted models like Titanium #22), while dimmed dashed elements represent retired models. Click any highlighted or retired element to inspect its tier, thinking budgets, and ideal workloads.",
     mythTitle: "Mythbuster: Atomic Number ≠ Model Size",
     mythText:
-      "Unlike traditional v1 → v2 numbering, a higher atomic number doesn't mean a larger model. Carbon (#6) is the heaviest frontier model, while Neon (#10) — and the now-retired Argon (#18) — optimize for production and reasoning efficiency.",
+      "Unlike traditional v1 → v2 numbering, a higher atomic number doesn't mean a larger general model. Carbon (#6) is the heaviest general frontier model, Titanium (#22) is a specialized cybersecurity model, and Neon (#10) — plus the now-retired Argon (#18) — optimize for production and reasoning efficiency.",
     filterLabel: "Spotlight by Workload:",
     filters: {
-      all: "All Active Models (3)",
+      all: "All Active Models (4)",
       frontier: "Deep Planning & Swarm (#6 C)",
-      architecture: "Architecture & Analysis (#18 Ar · Retired)",
       production: "Production Engineering (#10 Ne)",
       fast: "Fast Agentic Loops (#1 H)",
-      pair: "Planner + Executor Duo (C + H)"
+      security: "Cyber Defense & Red Teaming (#22 Ti)",
+      pair: "Planner + Executor Duo (C + H)",
+      architecture: "Architecture & Analysis (#18 Ar · Retired)"
     },
     filterDescriptions: {
-      all: "Showing 3 active Gemini 4 element models lit up across the periodic table (Argon #18 is retired and dimmed).",
+      all: "Showing 4 active Gemini element models lit up across the periodic table (3 general-purpose + Titanium #22 for cyber defense; Argon #18 is retired and dimmed).",
       frontier: "Carbon (#6) handles the hardest long-horizon reasoning, multi-agent /swarm coordination, and scientific discovery.",
-      architecture: "Gemini 4 Argon (#18) has been retired. For daily architectural analysis and deep coding, use Carbon (#6) for maximum reasoning depth or Neon (#10) for high-efficiency production work.",
       production: "Neon (#10) sits at the Pareto frontier for production software engineering, analytical reasoning, and steerable workflows.",
       fast: "Hydrogen (#1) is the ultra-fast, flat-rate agentic executor built for rapid tool-calling loops and everyday coding.",
-      pair: "Recommended Multi-Agent Pattern: Pair Carbon (#6) as the strategic Planner/Orchestrator with Hydrogen (#1) as the high-speed Executor."
+      security: "Gemini Titanium (#22) is Google DeepMind's specialized frontier cybersecurity model for zero-day discovery, automated patching, malware reverse engineering, and red teaming (restricted via Fairwind Beacon).",
+      pair: "Recommended Multi-Agent Pattern: Pair Carbon (#6) as the strategic Planner/Orchestrator with Hydrogen (#1) as the high-speed Executor.",
+      architecture: "Gemini 4 Argon (#18) has been retired. For daily architectural analysis and deep coding, use Carbon (#6) for maximum reasoning depth or Neon (#10) for high-efficiency production work."
     },
     legendTitle: "Tier Legend:",
-    legendDimmed: "Unclaimed Element (114)",
+    legendDimmed: "Unclaimed Element (113)",
     retiredBadge: "Retired",
     retiredTileTag: "Retired",
     retiredNoticeTitle: "Model Retired / Delisted",
+    restrictedBadge: "Restricted · Fairwind Beacon",
+    restrictedTileTag: "Cyber",
+    restrictedNoticeTitle: "Restricted Access · Fairwind Beacon Program",
     compareBtn: "Compare Models",
     compareCountSuffix: "selected",
     hierarchyTitle: "True Capability & Tier Hierarchy (Ordered by Raw Reasoning Weight)",
-    hierarchySubtitle: "How the 3 active Gemini elements rank from heaviest frontier planner to fastest agentic executor (plus retired Argon #18 for reference)",
+    hierarchySubtitle: "How the 4 active Gemini elements position across general-purpose tiers and specialized cyber defense (plus retired Argon #18 for reference)",
     lanthanidesLabel: "57–71 Lanthanides",
     actinidesLabel: "89–103 Actinides",
     unclaimedBadge: "Unclaimed by Gemini",
-    unclaimedDesc: "This chemical element has not yet been used as an official Gemini model name. Click any glowing tile (H, C, Ne) to inspect an active Gemini 4 model, or dimmed Ar for retired model archives.",
+    unclaimedDesc: "This chemical element has not yet been used as an official Gemini model name. Click any glowing tile (H, C, Ne, Ti) to inspect an active Gemini model, or dimmed Ar for retired model archives.",
     atomicNumberLabel: "Atomic Number",
     tierRankLabel: "Capability Rank",
     legacyEqLabel: "Classic Tier Equivalent",
@@ -81,40 +86,45 @@ window.UI_TEXT = {
     brandSubtitle: "GEMINI 4 元素模型图鉴",
     heroTitle: "Gemini 模型元素周期表",
     heroDesc:
-      "Gemini 4 系列采用化学元素而非传统的版本号来命名模型。下方展示了完整的 118 号元素周期表——发光高亮的元素代表当前在役的 Gemini 模型，暗淡虚线框的元素代表已下架模型。点击任意高亮或已下架元素即可查看其能力梯队、思考预算（Thinking Budgets）与适用场景。",
+      "Google 采用化学元素而非传统的版本号来命名新一代 Gemini 模型。下方展示了完整的 118 号元素周期表——发光高亮的元素代表当前在役的 Gemini 模型（含网络安全专项模型 Titanium #22），暗淡虚线框的元素代表已下架模型。点击任意高亮或已下架元素即可查看其能力梯队、思考预算（Thinking Budgets）与适用场景。",
     mythTitle: "核心误区解析：原子序数 ≠ 模型大小",
     mythText:
-      "与传统数字编号不同，原子序数更大并不代表模型更强！6 号碳（Carbon）实际上是最强的旗舰推理模型，而 10 号氖（Neon）以及已下架的 18 号氩（Argon）则针对生产效率与推理平衡做了优化。",
+      "与传统数字编号不同，原子序数更大并不代表通用模型更强！6 号碳（Carbon）是通用最强旗舰推理模型，22 号钛（Titanium）是网络安全专项前沿模型，而 10 号氖（Neon）及已下架的 18 号氩（Argon）则针对生产效率与推理平衡做了优化。",
     filterLabel: "按使用场景高亮：",
     filters: {
-      all: "全部在役模型 (3)",
+      all: "全部在役模型 (4)",
       frontier: "长程规划与多智能体 (#6 C)",
-      architecture: "架构设计与深度分析 (#18 Ar · 已下架)",
       production: "主力生产级研发 (#10 Ne)",
       fast: "极速执行与高频调用 (#1 H)",
-      pair: "规划 + 执行黄金组合 (C + H)"
+      security: "网络安全与攻防演练 (#22 Ti)",
+      pair: "规划 + 执行黄金组合 (C + H)",
+      architecture: "架构设计与深度分析 (#18 Ar · 已下架)"
     },
     filterDescriptions: {
-      all: "在完整元素周期表中高亮显示当前 3 款在役 Gemini 4 元素模型（18 号氩 Argon 已下架并暗淡显示）。",
+      all: "在完整元素周期表中高亮显示当前 4 款在役 Gemini 元素模型（3 款通用梯队 + 22 号钛 Titanium 网络安全专项；18 号氩 Argon 已下架并暗淡显示）。",
       frontier: "Carbon（6号·碳）专为最复杂的长程推理、多智能体协同（/swarm）以及科学发现与顶层架构设计打造。",
-      architecture: "Gemini 4 Argon（18号·氩）现已下架。日常架构设计与深度研发建议迁移至 Carbon（#6 碳，深度推理）或 Neon（#10 氖，高能效生产级）。",
       production: "Neon（10号·氖）处于成本与性能的帕累托前沿，擅长复杂软件工程、数据分析建模与高可控性生产任务。",
       fast: "Hydrogen（1号·氢）是极速、高性价比的智能体执行器（Flash 继任者），支持从 low 到 xhigh 的灵活思考预算。",
-      pair: "推荐多智能体范式：由 Carbon（#6 碳）担任顶层规划师（Planner），搭配 Hydrogen（#1 氢）作为高频高速执行器（Executor）。"
+      security: "Gemini Titanium（22号·钛）是 Google DeepMind 推出的前沿网络安全专项模型，擅长零日漏洞挖掘、自动补丁修复、恶意软件逆向与 AI 红队演练（通过 Fairwind Beacon 定向开放）。",
+      pair: "推荐多智能体范式：由 Carbon（#6 碳）担任顶层规划师（Planner），搭配 Hydrogen（#1 氢）作为高频高速执行器（Executor）。",
+      architecture: "Gemini 4 Argon（18号·氩）现已下架。日常架构设计与深度研发建议迁移至 Carbon（#6 碳，深度推理）或 Neon（#10 氖，高能效生产级）。"
     },
     legendTitle: "梯队图例：",
-    legendDimmed: "未命名元素 (114)",
+    legendDimmed: "未命名元素 (113)",
     retiredBadge: "已下架",
     retiredTileTag: "已下架",
     retiredNoticeTitle: "该模型已下架",
+    restrictedBadge: "定向开放 · Fairwind Beacon",
+    restrictedTileTag: "安全",
+    restrictedNoticeTitle: "定向准入 · Fairwind Beacon 安全计划",
     compareBtn: "模型对比",
     compareCountSuffix: "已选",
     hierarchyTitle: "真实能力与梯队排序（按推理量级从高到低）",
-    hierarchySubtitle: "直观对比 3 款在役元素模型的真实能力定位，不再被原子序数误导（另附已下架的 Argon #18 供参考）",
+    hierarchySubtitle: "直观对比 4 款在役元素模型的真实能力定位与专项分工，不再被原子序数误导（另附已下架的 Argon #18 供参考）",
     lanthanidesLabel: "57–71 镧系元素",
     actinidesLabel: "89–103 锕系元素",
     unclaimedBadge: "暂未用于 Gemini 命名",
-    unclaimedDesc: "该化学元素目前尚未被用作 Gemini 正式模型名称。请点击周期表中发光的元素（H 氢、C 碳、Ne 氖）查看在役模型，或点击暗淡的 Ar 氩查看已下架档案。",
+    unclaimedDesc: "该化学元素目前尚未被用作 Gemini 正式模型名称。请点击周期表中发光的元素（H 氢、C 碳、Ne 氖、Ti 钛）查看在役模型，或点击暗淡的 Ar 氩查看已下架档案。",
     atomicNumberLabel: "原子序数",
     tierRankLabel: "能力量级排序",
     legacyEqLabel: "对应经典梯队",
@@ -422,11 +432,81 @@ window.GEMINI_MODELS = {
       pairingTip:
         "最佳执行拍档：在 Carbon（#6）或 Neon（#10）主控下并发启动多个 Hydrogen（#1）子智能体，以极低成本和超高并发完成代码探索与自动化修复。"
     }
+  },
+  22: {
+    atomicNumber: 22,
+    symbol: "Ti",
+    id: "titanium",
+    restricted: true,
+    colorTheme: "titanium", // Aerospace Cobalt-Steel / Titanium glow
+    accentHex: "#60a5fa",
+    capabilityRank: null,
+    rankBadge: "Specialized · Cyber Frontier",
+    rankBadgeZh: "专项前沿 · 网络安全",
+    workloads: ["security"],
+    thinkingLevels: ["deep", "governed"],
+    defaultThinking: "deep",
+    contextWindow: "1M Tokens",
+    modalities: ["Text", "Code", "Binaries", "Security Logs"],
+    modalitiesZh: ["文本", "代码", "二进制文件", "安全日志"],
+    metrics: {
+      reasoning: 97,
+      coding: 98,
+      speed: 74,
+      efficiency: 76,
+      steerability: 97
+    },
+    en: {
+      modelName: "Gemini Titanium",
+      elementName: "Titanium",
+      tierName: "Specialized Frontier / Cybersecurity Model",
+      restrictedNotice:
+        "Gemini Titanium (#22) is not available to the general public. Due to its frontier offensive and defensive cybersecurity capabilities, access is restricted to vetted critical infrastructure operators, allied governments, and authorized security partners through Google's Fairwind Beacon program ($6 / $30 per 1M input/output tokens).",
+      shortTagline: "Frontier cyber-defense model built for zero-day discovery, automated patching, malware reverse engineering & red teaming",
+      legacyEquivalent: "Specialized Frontier (Cyber Defense & OffSec)",
+      tokenSpend: "Premium Restricted ($6 / $30 per 1M tokens; 40% fewer tool calls & 16% fewer tokens on SecOps vs Neon)",
+      primaryRole: "Autonomous Cyber Defender, Vulnerability Hunter & AI Red Teamer",
+      whyElement:
+        "Titanium (#22) is the first transition metal in the Gemini Periodic Table—prized in aerospace and armor for its extraordinary strength-to-weight ratio and corrosion resistance. Built on the Gemini 4 reasoning stack (in collaboration with Wiz), Gemini Titanium acts as cyber-grade armor: hardened against prompt injection and engineered to uncover deep vulnerabilities and defend critical systems.",
+      bestFor: [
+        "Zero-day vulnerability discovery & exploit verification across massive C++/systems codebases (found 140 unknown flaws in Chromium)",
+        "Autonomous penetration testing & automated bug patching (integrated with CodeMender and Wiz Red Agent)",
+        "Malware reverse engineering & binary analysis (~99.2% success rate on Vals Index SRE Bench)",
+        "High-volume Security Operations (SecOps) alert triage, root-cause tracing, and proactive AI red teaming"
+      ],
+      whenToSwitch:
+        "Titanium (#22) is strictly gated under Fairwind Beacon and purpose-built for authorized security teams. For general software engineering, architecture, or public API workloads, use Carbon (#6), Neon (#10), or Hydrogen (#1).",
+      pairingTip:
+        "Authorized Cyber Defense Pipeline: Deploy Titanium (#22) inside CodeMender or vetted red-team agents to discover, verify, and patch critical vulnerabilities, while Neon (#10) or Hydrogen (#1) handles standard CI/CD integration and reporting."
+    },
+    zh: {
+      modelName: "Gemini Titanium",
+      elementName: "钛 (Titanium)",
+      tierName: "专项前沿 / 网络安全攻防模型",
+      restrictedNotice:
+        "Gemini Titanium（#22 钛）不面向公众开放。鉴于其前沿级漏洞挖掘与网络攻防能力，仅通过 Google Fairwind Beacon 计划向经过审查的关键基础设施运营商、盟国政府及授权安全研究机构开放（API 定价：输入 $6 / 输出 $30 每百万 Token）。",
+      shortTagline: "专为零日漏洞挖掘、自动补丁修复、恶意软件逆向工程与 AI 红队演练打造的前沿网络安全模型",
+      legacyEquivalent: "专项前沿级（网络防御与攻防安全）",
+      tokenSpend: "定向溢价（输入 $6 / 输出 $30 每百万 Token；安全运营任务较 Neon 减少 40% 工具调用与 16% Token 消耗）",
+      primaryRole: "自主网络防御专家、零日漏洞猎手 & AI 红队测试员",
+      whyElement:
+        "钛（Titanium，#22）是 Gemini 元素周期表中首位亮相的过渡金属，在航空航天与装甲领域以极高比强度和抗腐蚀性著称。基于 Gemini 4 推理底座（并与 Wiz 深度合作验证）打造的 Gemini Titanium 正如网络空间的钛合金护甲——具备极强的抗提示词注入韧性，专为深度漏洞挖掘与关键基础设施防御而生。",
+      bestFor: [
+        "超大型 C++ 与底层系统代码库的零日漏洞挖掘及可利用性验证（测试中在 Chromium 发现 140 个未知漏洞）",
+        "自动化渗透测试与精准安全补丁生成（深度集成 CodeMender 与 Wiz Red Agent）",
+        "恶意软件逆向工程与二进制深度解析（Vals Index SRE Bench 达成约 99.2% 成功率）",
+        "高并发安全运营（SecOps）告警分诊、入侵根因溯源及针对其他 AI 系统的红队安全演练"
+      ],
+      whenToSwitch:
+        "Titanium（#22 钛）受 Fairwind Beacon 计划严格管控，仅面向授权安全团队。常规软件研发、通用架构设计或公开 API 应用请使用 Carbon（#6 碳）、Neon（#10 氖）或 Hydrogen（#1 氢）。",
+      pairingTip:
+        "授权安全防御流水线：在合规环境中将 Titanium（#22 钛）接入 CodeMender 或自动化红队智能体负责漏洞发现、复现与补丁修复，由 Neon（#10 氖）或 Hydrogen（#1 氢）协同处理常规 CI/CD 集成与报告整理。"
+    }
   }
 };
 
-// Capability rank order (Active: Heaviest reasoning -> Fastest executor, followed by Retired reference)
-window.CAPABILITY_ORDER = [6, 10, 1, 18];
+// Capability rank order (Active general tiers: Heaviest -> Fastest, Specialized Active, followed by Retired reference)
+window.CAPABILITY_ORDER = [6, 10, 1, 22, 18];
 
 // Compact 118 Elements definition: [atomicNumber, symbol, enName, zhName, group(1-18), period(1-7, or 8 for Lanthanides row, 9 for Actinides row)]
 window.ALL_ELEMENTS = [

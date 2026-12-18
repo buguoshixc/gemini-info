@@ -33,7 +33,7 @@
             <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
           </svg>
           <span id="ui-compare-btn-text">Compare Models</span>
-          <span id="compare-count-badge" class="compare-badge">3</span>
+          <span id="compare-count-badge" class="compare-badge">4</span>
         </button>
 
         <!-- Language Switcher EN / 中文 -->
@@ -49,7 +49,7 @@
     <!-- Hero Intro & Mythbuster Banner -->
     <section class="hero-section">
       <p class="hero-desc" id="ui-hero-desc">
-        Google names the Gemini 4 lineup after chemical elements instead of sequential version numbers. Explore the full periodic table below — glowing elements represent active Gemini models, while dimmed dashed elements represent retired models. Click any highlighted or retired element to inspect its tier, thinking budgets, and ideal workloads.
+        Google names its frontier Gemini lineup after chemical elements instead of sequential version numbers. Explore the full periodic table below — glowing elements represent active Gemini models (including specialized restricted models like Titanium #22), while dimmed dashed elements represent retired models. Click any highlighted or retired element to inspect its tier, thinking budgets, and ideal workloads.
       </p>
 
       <div class="mythbuster-banner">
@@ -57,7 +57,7 @@
         <div class="myth-content">
           <strong id="ui-myth-title">Mythbuster: Atomic Number ≠ Model Size</strong>
           <span id="ui-myth-text">
-            Unlike traditional v1 → v2 numbering, a higher atomic number doesn't mean a larger model. Carbon (#6) is the heaviest frontier model, while Neon (#10) — and the now-retired Argon (#18) — optimize for production and reasoning efficiency.
+            Unlike traditional v1 → v2 numbering, a higher atomic number doesn't mean a larger general model. Carbon (#6) is the heaviest general frontier model, Titanium (#22) is a specialized cybersecurity model, and Neon (#10) — plus the now-retired Argon (#18) — optimize for production and reasoning efficiency.
           </span>
         </div>
       </div>
@@ -74,7 +74,7 @@
 
       <div class="active-filter-banner" id="active-filter-banner">
         <span class="pulse-dot"></span>
-        <span id="active-filter-desc">Showing 3 active Gemini 4 element models lit up across the periodic table (Argon #18 is retired and dimmed).</span>
+        <span id="active-filter-desc">Showing 4 active Gemini element models lit up across the periodic table (3 general-purpose + Titanium #22 for cyber defense; Argon #18 is retired and dimmed).</span>
       </div>
 
       <div class="legend-bar">
@@ -92,13 +92,17 @@
             <span class="chip-dot"></span>
             <span><strong>#1 H</strong> Hydrogen · #3 Fast Executor</span>
           </button>
+          <button type="button" class="legend-chip chip-titanium" data-atomic="22">
+            <span class="chip-dot"></span>
+            <span><strong>#22 Ti</strong> Titanium · Specialized · Cyber Frontier</span>
+          </button>
           <button type="button" class="legend-chip chip-violet chip-retired" data-atomic="18">
             <span class="chip-dot"></span>
             <span><strong>#18 Ar</strong> Argon · <span class="status-pill-inline retired">Retired</span></span>
           </button>
           <span class="legend-chip chip-dimmed">
             <span class="chip-dot"></span>
-            <span id="ui-legend-dimmed">Unclaimed Element (114)</span>
+            <span id="ui-legend-dimmed">Unclaimed Element (113)</span>
           </span>
         </div>
       </div>
@@ -113,17 +117,17 @@
       </div>
     </section>
 
-    <!-- True Capability & Tier Hierarchy Strip (Ordered C #6 > Ne #10 > H #1, plus retired Ar #18) -->
+    <!-- True Capability & Tier Hierarchy Strip (Ordered C #6 > Ne #10 > H #1, Specialized Ti #22, plus retired Ar #18) -->
     <section class="hierarchy-section" aria-label="True Capability Hierarchy">
       <div class="section-header">
         <div>
           <h2 id="ui-hierarchy-title">True Capability &amp; Tier Hierarchy (Ordered by Raw Reasoning Weight)</h2>
-          <p id="ui-hierarchy-subtitle">How the 3 active Gemini elements rank from heaviest frontier planner to fastest agentic executor (plus retired Argon #18 for reference)</p>
+          <p id="ui-hierarchy-subtitle">How the 4 active Gemini elements position across general-purpose tiers and specialized cyber defense (plus retired Argon #18 for reference)</p>
         </div>
       </div>
 
       <div id="hierarchy-cards-grid" class="hierarchy-grid">
-        <!-- Rendered by app.js in capability rank order: Carbon (#6) -> Neon (#10) -> Hydrogen (#1) -> Argon (#18, Retired) -->
+        <!-- Rendered by app.js in capability rank order: Carbon (#6) -> Neon (#10) -> Hydrogen (#1) -> Titanium (#22) -> Argon (#18, Retired) -->
       </div>
     </section>
   </main>
@@ -148,6 +152,12 @@
       <div id="drawer-retired-banner" class="retired-notice-banner hidden" role="status">
         <strong id="drawer-retired-title"></strong>
         <p id="drawer-retired-text"></p>
+      </div>
+
+      <!-- Restricted Access Notice Banner (shown only for restricted models like Titanium) -->
+      <div id="drawer-restricted-banner" class="restricted-notice-banner hidden" role="status">
+        <strong id="drawer-restricted-title"></strong>
+        <p id="drawer-restricted-text"></p>
       </div>
 
       <p id="drawer-tagline" class="drawer-tagline"></p>
